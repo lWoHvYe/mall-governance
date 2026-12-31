@@ -17,7 +17,7 @@
 
 | ID | 契约域 | 机器接口权威（owner 仓） | 行为权威（canonical） | 消费方 | 状态 |
 |---|---|---|---|---|---|
-| C-A | AIService gRPC（实测 16 RPC，Chat server-stream） | mall-ai `contracts/ai/api/proto/mall/ai/v1/ai.proto`（草稿 `2c6fcf0f` @ `p0-ca-aiservice-draft`；包名 `mall.ai.v1` 待 DRI Q2） | mall-ai `specs/`（待迁） | gin-kratos-gorm gateway/admin | **草稿待 DRI 裁决 Q1–Q3**（Q1 共享业务类型 Campaign/PromotionRule 的 resume 载荷；草稿 import gin api `mall/v1/mall.proto`，C-C 依赖 v1.0.0 待发） |
+| C-A | AIService gRPC（实测 16 RPC，Chat server-stream） | mall-ai `contracts/ai/api/proto/mall/ai/v1/ai.proto`（草稿 `2c6fcf0f` @ `p0-ca-aiservice-draft`；包名 `mall.ai.v1` 待 DRI Q2） | mall-ai `specs/`（待迁） | gin-kratos-gorm gateway/admin（联调分支 `p0-ca-draft-integration` @ `610c7a7` 绑定草稿 `2c6fcf0f`，仅 dev） | **草稿待 DRI 裁决 Q1–Q3**（Q1 共享业务类型 Campaign/PromotionRule 的 resume 载荷；草稿 import gin api `mall/v1/mall.proto`，C-C 依赖 v1.0.0 待发）；消费方契约层联调已验证，真实 AI 服务待步骤 4 迁入 mall-ai |
 | C-B | SSE 事件契约 v2 / 中性契约词汇表 | mall-ai `contracts/ai/` | mall-ai `specs/`（提案 D1/D2） | gin-kratos-gorm BFF + frontend | planned（v2 阶段 2，首个增量契约谈判） |
 | C-C | 业务 gRPC（catalog/order/cart/aftersales/promotion/inventory 聚合读口） | gin-kratos-gorm `api/`（独立 Go module `github.com/lWoHvYe/gin-kratos-gorm/api`，P-1 拆分 commit `aba23a2` @ branch `p1-api-module-split`，待人类合入后打 tag `api/v1.0.0`） | gin-kratos-gorm `specs/` | mall-ai | **P-1 已落地待合入**（行为等价，验证记录见试点方案 §10.2） |
 | C-D | NATS 事件 `shop.catalog.product.changed.v1` | gin-kratos-gorm `internal/platform/events`（事件权威不迁） | gin-kratos-gorm | mall-ai 侧 consumer（订阅方迁） | active |

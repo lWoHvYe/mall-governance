@@ -155,8 +155,9 @@
 | 工作区路由：沙箱收窄 vs 提示词纪律 | 🟡 观察中 | Orchestrator 会话按 §2 挂 `ai-2a` 多根；P-1 单仓任务亦在该多根会话执行（Runtime 无法另开单根会话），收窄靠提示词纪律：落点核对显示未越仓写、无“误写拦截”案例；此例说明 §2 路由的环境化需要 Runtime 会话根能力支持，否则为纪律保证 |
 | 契约包是 schema，随合入发布正式版本（C-C 侧前置） | 🟡 P-1 落地待合入 | gin-kratos-gorm branch `p1-api-module-split` commit `aba23a2`；tag `api/v1.0.0` 由人类合入时打；主模块 replace `./api` 为过渡，发布后移除 |
 | 契约草稿 Single-Writer | ✅ P0 步骤 1 | mall-ai 建仓（`5483d10`）；C-A 草稿在 feature 分支 `p0-ca-aiservice-draft` commit `2c6fcf0f`，仅 Orchestrator（lead）写入，未合 main、非正式版本 |
-| Draft Snapshot SHA 登记 | 🟡 草稿 SHA 已产生待登记 | 草稿 SHA `2c6fcf0f`；gin gateway 联调分支绑定记录在步骤 2 追加（当前未做消费方联调） |
+| Draft Snapshot SHA 登记 | ✅ P0 步骤 2（开发验证绑定） | 草稿 SHA `2c6fcf0f`（mall-ai `p0-ca-aiservice-draft`）；gin 仓联调分支 `p0-ca-draft-integration` commits `f2e6687` + `610c7a7` 在 go.mod 以本地 replace 绑定该草稿；仅开发分支，未进 main，未当正式版本。后续草稿 SHA 更新须按 L1.4 重绑/分级 |
 | 子 Agent 发现契约缺口停下上报 / 设计缺陷首轮回上游 | 🟡 已发生待 DRI 裁决 | 类型归属清单（`contracts/ai/TYPE-INVENTORY.md`）发现真实共享类型不是方案 §8 猜的 `CartDraftReply`，而是 `ResumeCampaignDraftRequest` 内嵌业务 `Campaign`/`PromotionRule` + 通用 `Empty`；已停止语义定稿，Q1–Q3 上报 human/Contract DRI（见 §10.4） |
+| 消费方按草稿 SHA 联调（开发验证） | 🟡 部分：契约层联调通过，真实服务端未迁 | gin `p0-ca-draft-integration`：build/vet/test/test-race/arch 全绿；gateway→gRPC Chat 新路径 `/mall.ai.v1.AIService/Chat` 与 admin→gRPC StartCampaignDraft 真实 gRPC seam 测试通过（提供方为测试 server，非真实 AI 服务）；真实 AI 服务仍在旧契约，按 P0 步骤 4 迁移，故非生产/非端到端服务联调 |
 | 其余验证点（草稿分支长成正式 PR、正式版本发布、消费方锁版本重测、演进分级、3 轮收敛、规则锁定分发、独立上线等） | 未到达 | P0 后续 / 阶段 2 执行时追加；未发生项在出口总结记 N/A + 说明 |
 
 ### 10.3 P-1 执行记录（2027-01-01）
@@ -182,3 +183,10 @@
 - 本仓留驻消费面：`internal/services/gateway` 6 文件/24 处、`internal/services/admin` 8 文件/27 处、`internal/platform/bff` 2 文件/7 处引用 C-A 生成类型/客户端；`cmd/ai` 1 处 `RegisterAIServiceServer`（随服务迁 mall-ai）。待迁 `internal/services/ai` 19 文件/189 处。其余业务服务无 AIService 引用。
 - 步骤 2 的适配面因此集中在 gateway/admin 的 gRPC 客户端与请求组装 + bff 流事件解析不变（AIChatEvent 字段未变；C-B SSE v2 是阶段 2）；admin 的 Campaign/Resume 请求因 Q1 字段类型来自 gin api（C-C）而成为契约耦合的具体落点。
 - 未启动步骤 2：待 P-1 合入打 `api/v1.0.0` 与 DRI 对 Q1–Q3 裁决；Draft Snapshot SHA `2c6fcf0f` 已备登记。
+
+### 10.6 P0 步骤 2 执行记录（2027-01-01，开发验证，非正式版本）
+
+- **分支与绑定**：gin 仓自 `p1-api-module-split` 开出 `p0-ca-draft-integration`，commits `f2e6687`（消费方适配）+ `610c7a7`（gRPC 流 seam 测试）。`go.mod` 本地 `replace` 指向 `../mall-ai/contracts/ai`，该目录 HEAD 为草稿 SHA `2c6fcf0f`（Draft Snapshot）。仅开发验证分支，不合 main，不发布、不部署。
+- **改动面**：17 文件。gateway（clients/ai_handlers/cart_draft/preferences）、admin（router/ai_handlers/ai_hitl/ai_ops/ai_quality/ai_rag）、platform/bff（AIEventStream）及其测试，从 gin `mallv1.AIService` 客户端/类型切到 `mall.ai.v1`（aiv1）草稿契约；业务 C-C 类型（Campaign/PromotionRule 等）仍来自 gin api；`AIChatEvent` SSE 字段未动。`internal/services/ai` 与 `cmd/ai` 仍用旧契约（步骤 4 才迁移）。
+- **验证（契约层联调，证据级别=测试 server seam）**：`go build ./...`、`go vet ./...`、`go test ./...`、`make test-race`、`make arch fmt-check proto-guard` 均通过；新增 `TestAIChatGatewayToDraftContractGRPCSeam` 用真实 gRPC server 实现 `mall.ai.v1.AIServiceServer.Chat`，验证 gateway SSE 经新完整方法路径 `/mall.ai.v1.AIService/Chat` 端到端可用；既有 admin `TestStartCampaignDraftAdminToGRPCActualSeam` 也跑在新路径。**未做**：真实 AI 服务（旧实现）与新契约的跨进程联调（服务提供方尚未迁移，步骤 4 后补真实联调证据）；未部署、未生产验证。
+- **待人类关口**：P-1 合入 + `api/v1.0.0` tag；DRI 对 Q1–Q3 裁决；步骤 2 草稿联调稳定判断与是否进入步骤 3 正式契约 PR。草稿期间若 mall-ai 草稿 SHA 更新，须按 L1.4 SUPERSEDED-COMPATIBLE / INVALIDATED 分级并在本仓分支重绑。
