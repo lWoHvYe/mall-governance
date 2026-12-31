@@ -152,5 +152,13 @@
 | 验证点 | 状态 | 证据 |
 |---|---|---|
 | 治理载体与契约权威分离（L1.8 红线） | ✅ P-0 | 本仓结构无契约本体、无执行台账、矩阵仅指针；`scripts/check.sh` guard 随首个内容 change 就位 |
-| 工作区路由：沙箱收窄 vs 提示词纪律 | 🟡 观察中 | Orchestrator 会话按 §2 挂 `ai-2a` 多根；P-1 单仓任务的执行根与写边界情况按事件如实记录（发生误写拦截/越界即录，无则记 N/A） |
-| 其余验证点 | 未到达 | P-1/P0/阶段 2 执行时追加；未发生项在出口总结记 N/A + 说明 |
+| 工作区路由：沙箱收窄 vs 提示词纪律 | 🟡 观察中 | Orchestrator 会话按 §2 挂 `ai-2a` 多根；P-1 单仓任务亦在该多根会话执行（Runtime 无法另开单根会话），收窄靠提示词纪律：落点核对显示未越仓写、无“误写拦截”案例；此例说明 §2 路由的环境化需要 Runtime 会话根能力支持，否则为纪律保证 |
+| 契约包是 schema，随合入发布正式版本（C-C 侧前置） | 🟡 P-1 落地待合入 | gin-kratos-gorm branch `p1-api-module-split` commit `aba23a2`；tag `api/v1.0.0` 由人类合入时打；主模块 replace `./api` 为过渡，发布后移除 |
+| 其余验证点 | 未到达 | P0/阶段 2 执行时追加；未发生项在出口总结记 N/A + 说明 |
+
+### 10.3 P-1 执行记录（2027-01-01）
+
+- **变更面**：`api/` 拆独立 module `github.com/lWoHvYe/gin-kratos-gorm/api`（own go.mod/go.sum，依赖版本与主模块对齐）；3 个 proto 的 `go_package` 改全路径并用 CI 同版本插件重生成（protoc 36.2 / protoc-gen-go v1.36.12 / protoc-gen-go-grpc v1.5.1）；334 个 Go 文件仅 import 路径一行变化 + gofmt 重排序；主模块 `require api v1.0.0` + 临时 `replace => ./api`；Makefile 新增 `api-check` 并入 `verify`；CI 新增 “API module build” 步骤；`docs/contracts.md` 登记 module 权威与治理指针。
+- **行为等价披露**：wire 格式、消息、RPC、字段号零改动；`api/gen` 内嵌 descriptor 的 `go_package` 选项字节随之变化（选项，非语义）；`mall.proto.baseline.json` 未动（1026 条基线，proto-guard OK）。
+- **验证**：build / vet / test / test-race / proto-guard / tmp-check / api-check（go mod verify）/ gofmt 全绿。
+- **遗留（人类关口）**：审查合入 `p1-api-module-split` → 打 tag `api/v1.0.0` → 推送 origin 后 mall-ai 才能按不可变版本消费（P0 前提；本地过渡可用 file:// git 替代锁定 tag 验证）。

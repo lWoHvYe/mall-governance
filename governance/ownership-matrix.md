@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|
 | C-A | AIService gRPC（Chat server-stream 等 ~14 RPC） | mall-ai `contracts/ai/api/`（自 gin `api/proto/mall/v1/mall.proto` 切出，P0） | mall-ai `specs/`（SPEC-0006..0011、0032、0038 迁入后） | gin-kratos-gorm gateway/admin | planned（P0 步骤 1） |
 | C-B | SSE 事件契约 v2 / 中性契约词汇表 | mall-ai `contracts/ai/` | mall-ai `specs/`（提案 D1/D2） | gin-kratos-gorm BFF + frontend | planned（v2 阶段 2，首个增量契约谈判） |
-| C-C | 业务 gRPC（catalog/order/cart/aftersales/promotion/inventory 聚合读口） | gin-kratos-gorm `api/`（P-1 拆独立 Go module 后按 tag 锁定） | gin-kratos-gorm `specs/` | mall-ai | P-1 进行中 |
+| C-C | 业务 gRPC（catalog/order/cart/aftersales/promotion/inventory 聚合读口） | gin-kratos-gorm `api/`（独立 Go module `github.com/lWoHvYe/gin-kratos-gorm/api`，P-1 拆分 commit `aba23a2` @ branch `p1-api-module-split`，待人类合入后打 tag `api/v1.0.0`） | gin-kratos-gorm `specs/` | mall-ai | **P-1 已落地待合入**（行为等价，验证记录见试点方案 §10.2） |
 | C-D | NATS 事件 `shop.catalog.product.changed.v1` | gin-kratos-gorm `internal/platform/events`（事件权威不迁） | gin-kratos-gorm | mall-ai 侧 consumer（订阅方迁） | active |
 
 ## 兼容基线（D4）
