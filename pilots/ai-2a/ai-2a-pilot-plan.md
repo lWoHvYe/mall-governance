@@ -176,3 +176,9 @@
   - Q2：proto package `mall.v1` → `mall.ai.v1`（gRPC 路径 `/mall.ai.v1.AIService/*`，RPC/消息/字段号不变；P0 双方一起切）。
   - Q3：`Empty` 在 `mall.ai.v1` 本地重声明（wire 等价，消费方重新生成）。
 - **当前卡点**：Q1–Q3 需 human（Contract DRI）书面裁决后才进入正式契约 PR 与版本 v1.0.0；P-1 的 `api/v1.0.0` tag 亦待合入。裁决前不启动语义定稿，不用临时补丁绕过。
+
+### 10.5 P0 步骤 2 前置：C-A 消费方影响盘点（只读，2027-01-01）
+
+- 本仓留驻消费面：`internal/services/gateway` 6 文件/24 处、`internal/services/admin` 8 文件/27 处、`internal/platform/bff` 2 文件/7 处引用 C-A 生成类型/客户端；`cmd/ai` 1 处 `RegisterAIServiceServer`（随服务迁 mall-ai）。待迁 `internal/services/ai` 19 文件/189 处。其余业务服务无 AIService 引用。
+- 步骤 2 的适配面因此集中在 gateway/admin 的 gRPC 客户端与请求组装 + bff 流事件解析不变（AIChatEvent 字段未变；C-B SSE v2 是阶段 2）；admin 的 Campaign/Resume 请求因 Q1 字段类型来自 gin api（C-C）而成为契约耦合的具体落点。
+- 未启动步骤 2：待 P-1 合入打 `api/v1.0.0` 与 DRI 对 Q1–Q3 裁决；Draft Snapshot SHA `2c6fcf0f` 已备登记。
