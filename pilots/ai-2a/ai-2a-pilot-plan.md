@@ -154,7 +154,10 @@
 | 治理载体与契约权威分离（L1.8 红线） | ✅ P-0 | 本仓结构无契约本体、无执行台账、矩阵仅指针；`scripts/check.sh` guard 随首个内容 change 就位 |
 | 工作区路由：沙箱收窄 vs 提示词纪律 | 🟡 观察中 | Orchestrator 会话按 §2 挂 `ai-2a` 多根；P-1 单仓任务亦在该多根会话执行（Runtime 无法另开单根会话），收窄靠提示词纪律：落点核对显示未越仓写、无“误写拦截”案例；此例说明 §2 路由的环境化需要 Runtime 会话根能力支持，否则为纪律保证 |
 | 契约包是 schema，随合入发布正式版本（C-C 侧前置） | 🟡 P-1 落地待合入 | gin-kratos-gorm branch `p1-api-module-split` commit `aba23a2`；tag `api/v1.0.0` 由人类合入时打；主模块 replace `./api` 为过渡，发布后移除 |
-| 其余验证点 | 未到达 | P0/阶段 2 执行时追加；未发生项在出口总结记 N/A + 说明 |
+| 契约草稿 Single-Writer | ✅ P0 步骤 1 | mall-ai 建仓（`5483d10`）；C-A 草稿在 feature 分支 `p0-ca-aiservice-draft` commit `2c6fcf0f`，仅 Orchestrator（lead）写入，未合 main、非正式版本 |
+| Draft Snapshot SHA 登记 | 🟡 草稿 SHA 已产生待登记 | 草稿 SHA `2c6fcf0f`；gin gateway 联调分支绑定记录在步骤 2 追加（当前未做消费方联调） |
+| 子 Agent 发现契约缺口停下上报 / 设计缺陷首轮回上游 | 🟡 已发生待 DRI 裁决 | 类型归属清单（`contracts/ai/TYPE-INVENTORY.md`）发现真实共享类型不是方案 §8 猜的 `CartDraftReply`，而是 `ResumeCampaignDraftRequest` 内嵌业务 `Campaign`/`PromotionRule` + 通用 `Empty`；已停止语义定稿，Q1–Q3 上报 human/Contract DRI（见 §10.4） |
+| 其余验证点（草稿分支长成正式 PR、正式版本发布、消费方锁版本重测、演进分级、3 轮收敛、规则锁定分发、独立上线等） | 未到达 | P0 后续 / 阶段 2 执行时追加；未发生项在出口总结记 N/A + 说明 |
 
 ### 10.3 P-1 执行记录（2027-01-01）
 
@@ -162,3 +165,14 @@
 - **行为等价披露**：wire 格式、消息、RPC、字段号零改动；`api/gen` 内嵌 descriptor 的 `go_package` 选项字节随之变化（选项，非语义）；`mall.proto.baseline.json` 未动（1026 条基线，proto-guard OK）。
 - **验证**：build / vet / test / test-race / proto-guard / tmp-check / api-check（go mod verify）/ gofmt 全绿。
 - **遗留（人类关口）**：审查合入 `p1-api-module-split` → 打 tag `api/v1.0.0` → 推送 origin 后 mall-ai 才能按不可变版本消费（P0 前提；本地过渡可用 file:// git 替代锁定 tag 验证）。
+
+### 10.4 P0 步骤 1 执行记录（2027-01-01）
+
+- **mall-ai 建仓**：并列目录 `ai-2a/mall-ai`，提交 `5483d10`（README 声明定位/红线/待迁面）；远程待推（D-7b 本地先行）。
+- **C-A 草稿**：分支 `p0-ca-aiservice-draft` commit `2c6fcf0f`。`contracts/ai/api/proto/mall/ai/v1/ai.proto`：AIService 实测 16 RPC（方案“~14”为估值）+ 25 个 AI 专属消息（自 gin `mall.proto` @ `96c0133` 切出）；消息字段/字段号/RPC 签名逐项程序比对与源一致（0 diff）。生成 Go（protoc 36.2 / 同 CI 插件版本）置于 `api/gen/mall/ai/v1/`；Go 模块在临时沙箱副本 + 本地 replace 下 `go build ./...` 通过（草稿不入 main）。
+- **类型盘点（§8 风险实战）**：AI 闭包 28 = 25 AI 专属 + 3 共享（`Empty`、`Campaign`、`PromotionRule`）；反向引用 0；**实测 `CartDraftReply`/`CampaignDraftReply` 是 JSON 字符串回复，不是业务类型复用**（方案 §8 举例不成立，风险实际落点不同）。唯一跨域耦合：`ResumeCampaignDraftRequest` 字段 5/6 内嵌 `Campaign`/`PromotionRule`。
+- **草稿处置（待 DRI 裁决，不作正式语义）**：
+  - Q1：`Campaign`/`PromotionRule` 保留在 gin api（C-C），C-A 草稿 `import "mall/v1/mall.proto"` 并限定引用 `.mall.v1.*`（选项 A：行为等价、无副本、但 C-A 依赖 gin api 版本）；B=重设计载荷（语义变更，出 P0 行为等价范围）；C=复制业务类型（拒绝，第二权威）；D=将 admin RPC 留 gin（拒绝，服务不完整）。
+  - Q2：proto package `mall.v1` → `mall.ai.v1`（gRPC 路径 `/mall.ai.v1.AIService/*`，RPC/消息/字段号不变；P0 双方一起切）。
+  - Q3：`Empty` 在 `mall.ai.v1` 本地重声明（wire 等价，消费方重新生成）。
+- **当前卡点**：Q1–Q3 需 human（Contract DRI）书面裁决后才进入正式契约 PR 与版本 v1.0.0；P-1 的 `api/v1.0.0` tag 亦待合入。裁决前不启动语义定稿，不用临时补丁绕过。
