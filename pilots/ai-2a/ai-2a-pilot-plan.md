@@ -252,7 +252,7 @@ human 通过 ask-question 答复（D-7 范围外本轮新增裁决，均记录�
 - P-0（中心治理仓）、P-1（api/ 独立 module + 本地 tag `api/v1.0.0`）、P0（mall-ai 建仓、C-A 草稿→Draft 联调→INVALIDATED 重绑→正式 v1.0.0、gin 锁版重测合 main、AI 服务/测试/eval/canonical 行为等价搬迁、D4 基线独立提交）在本地工作区完成；双目标仅完成载体/机制闭环，**AI Runtime v2 行为重构（阶段 1–6 / SPEC-0040+）尚未开始**。
 
 **明确限制/未覆盖（不得声称已满足）**
-1. **本地先行**：mall-ai 无远程；gin main ahead origin（未推送）；`api/v1.0.0` 与 `contracts/ai/v1.0.0` 为本机 tag；新鲜 clone/CI/Docker 目前无法解析依赖；gin 依赖解析依赖预置 `.tmp/modcache`/本地 file proxy。远程推送顺序：先推 mall-ai 与 `contracts/ai/v1.0.0`、再推 gin（含 api tag）；随后移除 gin `replace api => ./api` 并在干净环境重验。
+1. **远程推送（2027-01-01 已执行，SSH）**：mall-ai `origin/main` `c0a717e`（与 GitHub 初始 LICENSE 提交合并）且 tag `contracts/ai/v1.0.0` 已推；mall-governance `origin/main` `62083dd`（含初始 LICENSE）已推；gin `origin/main` `f2fd783` 已在远端，tag `api/v1.0.0` 已推。依赖模块现已可从远端仓库解析；**未做**：干净 clone/CI/Docker 重验，以及移除 gin `replace api => ./api`（需先决定 D4 后 api module 版本 tag，见下条）。
 2. **D4 后 gin api module 版本**：tag `api/v1.0.0` 仍含旧 AIService，而 main 已移除（对旧 AIService 消费者是 breaking）。是否发新 tag / 版本号（含是否调整 gin 对 api module 的 require）由 Release Owner 在推送前决定；本轮未自定。
 3. **镜像/k8s 未实测**：mall-ai Dockerfile 新增、gin compose build context 与 Makefile k8s-images/import 已适配，但未实际执行 Docker build/k8s import；需远程可达后验证。
 4. **全业务栈/真实模型未验证**：未启动 MySQL/catalog/order/promotion 等完整栈；真实跨进程只覆盖 preferences/feedback summary；真实模型 eval/UAT 未跑（mock 模式）；生产放量类门禁按 §1 N/A。
