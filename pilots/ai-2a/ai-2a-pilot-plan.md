@@ -300,3 +300,4 @@ human 通过 ask-question 逐项裁决（不捆绑）：
 
 **后续**
 - 阶段 2–6 各自走原生 Spec Kit/人类门；RAG 管线迁移仍在阶段 6 `AI-RAG-PIPELINE-01`；阶段 1 顺延的 known gaps 保持 open-work 快照中的 owner/expiry。T037 的 `.tmp/review` 清理在 Release 后按 AGENTS 执行。
+- **收尾**：T037 已执行——mall-ai `.tmp/review/AI-RUNTIME-V2-01/` 在 Release 后按 AGENTS 清理，任务全部勾选；关键证据与限制保存在 SPEC-0040 Release record 与本记录。
