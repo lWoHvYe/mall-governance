@@ -301,3 +301,13 @@ human 通过 ask-question 逐项裁决（不捆绑）：
 **后续**
 - 阶段 2–6 各自走原生 Spec Kit/人类门；RAG 管线迁移仍在阶段 6 `AI-RAG-PIPELINE-01`；阶段 1 顺延的 known gaps 保持 open-work 快照中的 owner/expiry。T037 的 `.tmp/review` 清理在 Release 后按 AGENTS 执行。
 - **收尾**：T037 已执行——mall-ai `.tmp/review/AI-RUNTIME-V2-01/` 在 Release 后按 AGENTS 清理，任务全部勾选；关键证据与限制保存在 SPEC-0040 Release record 与本记录。
+
+### 10.14 阶段 1 后工作区协作准备（2027-01-01，human 指示）
+
+human 2027-01-01 指示：开始阶段 2 前先处理准备工作及遗漏项。本次只做协作/记录准备，未启动阶段 2 的 Spec、分支或实现。
+
+- **工作区 `AGENTS.md`**：主工作目录新增本地 `ai-2a/AGENTS.md`，定义仓职责/权威、跨仓独立合入/人类门/证据规则、subagent 默认分工与 handoff、跨仓流程。核心调整：多仓变更中各涉及写入的仓默认由该仓 subagent 承担（主战场亦然），lead 保留跨仓裁决、任务拆分、集成验证、最终 diff/测试复核与人类门，不再默认包揽全部实现。该文件为工作区本地配置，不在任何 git 仓；本记录作为采用留痕。
+- **治理仓自身规则**：新增 `mall-governance/AGENTS.md`（只记录/不写正文、human 门、append-only、governance subagent 边界、guard 检查）。
+- **过期事实修正**：`README.md` 修正“尚无远端/ mall-ai 待建”的旧描述（远端已建立并推送；mall-ai 已 Release 阶段 1；分支保护/必需审查未在本工作区验证）；`governance/ownership-matrix.md` 更新 C-A/C-C 当前状态与各仓 AGENTS 版本引用。
+- **卫生**：`git worktree prune` 清理 gin 的 3 个指向已不存在路径的陈旧 worktree 元数据。历史 `.tmp/review`（如 AI-2A-P1 scratch）不是阶段 1 证据，未自动删除；阶段 1 的 `.tmp/review/AI-RUNTIME-V2-01/` 已按 AGENTS 清理。历史证据需由对应 change 所有者确认后清理。
+- **检查**：`bash scripts/check.sh`、`git diff --check` 通过；治理仓记录提交并推送。

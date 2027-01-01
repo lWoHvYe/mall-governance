@@ -17,9 +17,9 @@
 
 | ID | 契约域 | 机器接口权威（owner 仓） | 行为权威（canonical） | 消费方 | 状态 |
 |---|---|---|---|---|---|
-| C-A | AIService gRPC（实测 16 RPC，Chat server-stream） | mall-ai `contracts/ai/api/proto/mall/ai/v1/ai.proto`（v1.0.0 @ mall-ai main `c3d5df9` / contract tag `contracts/ai/v1.0.0` @ `9718b4e`；Q1-B1 AI 域草案消息；无业务 proto 依赖） | mall-ai `specs/`（SPEC-0006..0011、0032、0038 已迁入；canonical inventory 在 mall-ai specs/README） | gin-kratos-gorm gateway/admin（gin main `f2fd783`，require `contracts/ai v1.0.0`，无 replace） | **P0 第一圈闭环完成（本地/非生产）**：契约 v1.0.0 发布、gin 消费方锁版重测合 main、AI 服务/测试/eval/canonical 已迁 mall-ai（main `c3d5df9`）；D4 基线已 human 批准移除旧 AIService（`f2fd783`）。远程推送/tag 与镜像构建未做（§10.10） |
+| C-A | AIService gRPC（实测 16 RPC，Chat server-stream） | mall-ai `contracts/ai/api/proto/mall/ai/v1/ai.proto`（v1.0.0 @ mall-ai main `d443b0b` / contract tag `contracts/ai/v1.0.0` @ `9718b4e`；Q1-B1 AI 域草案消息；无业务 proto 依赖） | mall-ai `specs/`（SPEC-0006..0011、0032、0038、0040 已迁入；`ai-runtime` canonical v0 = SPEC-0040；canonical inventory 在 mall-ai specs/README） | gin-kratos-gorm gateway/admin（当前 gin main `19c82d91`，require `contracts/ai v1.0.0`，无 replace） | **P0 第一圈闭环 + Stage 1 Released（本地/非生产）**：契约 v1.0.0 已推送（tag `contracts/ai/v1.0.0`）；AI 服务/测试/eval/canonical 已迁 mall-ai；阶段 1 SPEC-0040 Released `AI-RUNTIME-V2-01-R1`（mall-ai main `d443b0b`；gin main `19c82d91`）；远程推送/tag 已完成；镜像构建/真实 live 仍未验证 |
 | C-B | SSE 事件契约 v2 / 中性契约词汇表 | mall-ai `contracts/ai/` | mall-ai `specs/`（提案 D1/D2） | gin-kratos-gorm BFF + frontend | planned（v2 阶段 2，首个增量契约谈判） |
-| C-C | 业务 gRPC（catalog/order/cart/aftersales/promotion/inventory 聚合读口） | gin-kratos-gorm `api/`（独立 Go module；历史 tag `api/v1.0.0` @ `aba23a2` 为 D4 前内容；**当前 module path `github.com/lWoHvYe/gin-kratos-gorm/api/v2`，tag `api/v2.0.0` @ `08cc99d` 已推远端**，移除旧 AIService 后按 semver major） | gin-kratos-gorm `specs/`（AIService 已不属于 C-C；旧 AI 域 canonical 已迁 mall-ai） | mall-ai（go.mod 锁 gin `api/v2 v2.0.0`；无 replace） | **D4 已按 semver major 发布并推送**：gin main `8465348` 去 replace；mall-ai main `b16edc3` 切 v2；`api/v1.0.0` 保留为历史 tag |
+| C-C | 业务 gRPC（catalog/order/cart/aftersales/promotion/inventory 聚合读口） | gin-kratos-gorm `api/`（独立 Go module；历史 tag `api/v1.0.0` @ `aba23a2` 为 D4 前内容；**当前 module path `github.com/lWoHvYe/gin-kratos-gorm/api/v2`，tag `api/v2.0.0` @ `08cc99d` 已推远端**，移除旧 AIService 后按 semver major） | gin-kratos-gorm `specs/`（AIService 已不属于 C-C；旧 AI 域 canonical 已迁 mall-ai） | mall-ai（go.mod 锁 gin `api/v2 v2.0.0`；无 replace） | **D4 已按 semver major 发布并推送**：gin main `8465348` 去 replace；mall-ai main `d443b0b` 已消费 `api/v2 v2.0.0`；`api/v1.0.0` 保留为历史 tag |
 | C-D | NATS 事件 `shop.catalog.product.changed.v1` | gin-kratos-gorm `internal/platform/events`（事件权威不迁） | gin-kratos-gorm | mall-ai 侧 consumer（订阅方迁） | active |
 
 ## 兼容基线（D4）
@@ -33,4 +33,4 @@
 
 - ai 域 canonical spec / ADR 历史：见上表；gin-kratos-gorm `specs/README.md` 对已迁条目留“权威已迁至 mall-ai”指针行，不保留正文副本（试点方案 §5）。
 - gin-kratos-gorm 仓内文件 ownership（并行实施细节）：该仓 `docs/ownership.md`，属 L2 层，不入本矩阵。
-- 各仓自身开发规则：各自 Constitution/AGENTS（gin-kratos-gorm = Constitution v9 / AGENTS v7.2）。
+- 各仓自身开发规则：各自 Constitution/AGENTS（gin-kratos-gorm = Constitution v9 / AGENTS v7.3.0；mall-ai = Constitution v0.1.0 / AGENTS v0.1.0；mall-governance = `AGENTS.md` 2027-01-01 新增）。
