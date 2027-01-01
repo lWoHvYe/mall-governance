@@ -280,3 +280,23 @@ human 通过 ask-question 逐项裁决（不捆绑）：
 6. **§12-6 §9 known gaps 债务规则**：✅ 批准（每条过期 gap 由阶段对应 change 判继承/关闭/顺延；未判定不得开始对应阶段 plan；汇总 open-work 快照）。
 
 **启动**：按提案 §12 末句与试点 §9.4，下一步在 mall-ai `specs/` 启动 **SPEC-0040 / AI-RUNTIME-V2-01（阶段 1）** 的原生 Spec Kit 流程（specify → clarify → plan → checklist → tasks → analyze → implement → converge）；本文件作为输入。阶段 1 范围按提案 §6：Eino v0.9.x 升级（含破坏面改造）+ runtime 包与中性契约类型 v0 + 验证基建；**不改对外行为**；RAG 管线属阶段 6 不纳入本阶段实现。后续高风险门/独立审查/人类批准按各仓规则执行。
+
+### 10.13 SPEC-0040 / AI-RUNTIME-V2-01 阶段 1 实现、审查、人类合门与 Release（2027-01-01）
+
+**执行结果**
+- 按 L2 原生流程完成 SPEC-0040 的 clarify/plan/checklist/tasks/analyze/implement/converge（2 轮收敛），实现 Eino v0.9.24 升级、`internal/ai/runtime` 单一边界与中性词汇表 v0、harness-only YAML 场景 mock、无网络 conformance、能力矩阵 v0、§7a 治理与阶段 1 继承 gap 验证；未改 C-A/C-B、SSE、proto/schema、Redis 键/TTL 或 RAG 运行行为。
+- mall-ai：分支 `0040-ai-runtime-v2` @ `6cd9a1b` 合入 main merge `d2dbf53`；SPEC-0040 v1.0.0 Release `AI-RUNTIME-V2-01-R1`（Release record 在 `mall-ai/specs/0040-ai-runtime-v2/spec.md`）。gin：分支 `0040-spec0039-supersede-pointers` @ `2923f03d` 合入 main merge `19c82d91`（docs-only 指针；SPEC-0039 stopped / ADR-0056 历史，mall-ai ADR-0002 supersede）。
+- 新增 mall-ai ADR-0001（重做授权）、ADR-0002（SPEC-0039/ADR-0056 supersede）、ADR-0003（Phase 10 证据门）；`ai-runtime` canonical v0 登记 `specs/README.md`；SPEC-0006 v1.2.1 / SPEC-0007 v1.2.2 / SPEC-0009 v1.0.1 关闭阶段 1 继承的 6 个 known gap。
+
+**验证与审查**
+- `make verify`、`make runtime-conformance`、race、真实 Redis Stack 套件、gap 定向 Redis 测试、真实 gRPC（bufconn Chat 流 + SearchKnowledge）均通过；gin BFF `TestAIChatMapsAIStreamUnavailable` 通过。
+- 独立代码/测试审查（reviewer-0040，独立上下文；implementation APPROVE WITH COMMENTS；delta review 无技术 blocker）和独立 retrospective design review（reviewer-0040-design，独立上下文；ACCEPT WITH COMMENTS，findings 已修复）已记录在 mall-ai `.tmp/review/AI-RUNTIME-V2-01/`（不提交）；reviewer-owned checklist 18/18 已补记（retrospective）。
+- human 2027-01-01 通过 ask-question 明确：批准两仓合入；授权作者记录其 Release 批准；豁免缺失的实施前独立设计审查并接受 retrospective review；关闭全部 6 个继承 known gaps。Release record 据此记录，非作者自批。
+
+**披露的限制（不得声称已验证）**
+- fixture 录制/replay 由 clarify C 豁免；真实 provider live 未运行（§12-4 A known limitation）；eino v0.9.24 + eino-ext/openai v0.1.13 为 MVS 组合、上游版本错配，真实 provider 行为未验证。
+- 真实集群排空/原子换版/整版本回滚演练 N/A（无可用非生产集群；runbook §4 记录）；HITL 旧 checkpoint 未回放（仅损坏字节 fail-closed）；会话兼容为格式级；`AgenticMessage`、`WrapModel`/checkpoint 工具列表继承未验证；部分中性词汇表字段为后续阶段保留。
+- 本次无 C-A/C-B 版本变更、无 git tag（Release 以 SPEC Release record 记录；human 未指定 tag）。
+
+**后续**
+- 阶段 2–6 各自走原生 Spec Kit/人类门；RAG 管线迁移仍在阶段 6 `AI-RAG-PIPELINE-01`；阶段 1 顺延的 known gaps 保持 open-work 快照中的 owner/expiry。T037 的 `.tmp/review` 清理在 Release 后按 AGENTS 执行。
