@@ -26,8 +26,8 @@
 
 ## 4. Subagent 规则
 
-- 治理记录可由 **governance subagent** 起草/更新；它只能写本仓受权文档，不得改产品代码或借用治理仓创建新的行为权威。
-- Lead/human 先给决定与来源；subagent 不决定阶段取舍，不批准 Release，不开始下一阶段。
+- 治理记录默认由 **lead 直接写**；只有独立、边界冻结、自包含且委派确有收益的记录整理才交给 **governance subagent**。它只能写本仓受权文档，不得改产品代码或借用治理仓创建新的行为权威。
+- 不为治理仓设置常设角色流水线；Lead/human 先给决定与来源；subagent 不决定阶段取舍，不批准 Release，不开始下一阶段。
 - 同仓同一工作树 single-writer；并行写同仓用独立 worktree/branch。handoff 必须给：改动文件、human 依据、验证命令/结果、未决问题、是否 commit/push。
 - 任何 push 默认须 lead/human 明确授权本次任务；治理仓的记录写入任务可在 prompt 中明确允许 commit/push。
 

@@ -313,3 +313,20 @@ human 2027-01-01 指示：开始阶段 2 前先处理准备工作及遗漏项。
 - **检查**：`bash scripts/check.sh`、`git diff --check` 通过；治理仓记录提交并推送。
 - **补记（2027-01-01）**：进一步清理 gin `.tmp/review/AI-2A-P1/scratch`（旧 detached worktree 与 tag-test bare repo，共约 116M；worktree 状态干净、日志保留），仅保留该目录下的 P1 验证日志；其他历史 `.tmp/review` 目录（AI-2A-P0、AI-RUNTIME-V2-DESIGN 等）不是阶段 1 产物，未自动删除，待对应 change 所有者确认。
 - **补记更正（2027-01-01）**：上条“共约 116M”为重复计数误记；清理前 `AI-2A-P1` 目录实际约 66M（detached worktree 约 16M + tagtest bare repo 约 50M），两者已移除，P1 日志保留；其他历史 review 目录未动。
+
+### 10.15 Subagent 使用策略更正（2027-01-01，human 反馈）
+
+human 2027-01-01 指出：之前“多仓写工作默认各仓 subagent、主战场亦然”的做法可能把 lead 变成纯调度器，并退回昂贵低效的常设多角色（六角色）模式；应参考主流社区经验，让 lead 继续做真正需要连续上下文的工作，只对适合隔离/独立的部分使用 subagent。
+
+**更正 §10.14 的默认分工表述**（历史记录保留，按此更正执行）：
+- **默认由 lead 直接工作**。主战场实现、调试、跨文件/跨接口演进、需要频繁读人类反馈的决策，以及最终 diff/验证/人类门仍由 lead 负责。lead 不再默认只做“协调/小修正”。
+- **subagent 只用于**：
+  1. 独立 code/test review、design review（必须换上下文，不审自己）；
+  2. 高输出的只读调查/验证（baseline、全仓检索、契约盘点、测试/日志分析等），只返回摘要；
+  3. 真正独立、边界冻结、低耦合、自包含的文档/记录小任务（可选；委派成本高于直接做时由 lead 做）。
+- **写入默认保持单线程**，避免多个上下文各自做隐含接口/风格决策；不为了“多仓”常设每个仓/每个阶段一个角色，不采用未经 human 明确要求的六角色/多角色流水线。
+- 具体落点：工作区本地 `ai-2a/AGENTS.md` §2/§3 与 `mall-governance/AGENTS.md` §4 已更新（均不在阶段 2 Spec/实现内）。
+
+**社区依据**（2027-01-01 检索）：Cognition [Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) 认为可用形态是“额外 agent 贡献判断/调查，写入保持单线程”，并行 agent 会各自做隐含风格与边界决策；Claude Code [subagents 文档](https://code.claude.com/docs/zh-CN/sub-agents) 将高输出上下文隔离和并行只读研究列为最有效的用途，并提醒每个 subagent 都消耗独立 token/上下文。由此本次调整以“lead 直接工作 + 选择性独立审查/只读调查”为准。
+
+阶段 2 仍未启动；本更正只涉及协作与记录规则。
