@@ -431,3 +431,18 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 **边界健康观察项（补充 §10.17）**：每阶段出口在 pilot 记录一行——L-A 跨仓变更数、additive/breaking 比、CDC/guard 拦截数、重绑频率；这是日后用数据而非感觉回答"两仓是否过紧"的依据。
 
 阶段 2 仍未启动；本记录是拆分复审结论与它的机制前提，未改产品代码。
+
+### 10.22 阶段 2（AI-STREAM-V2-01）Release 出口记录 + 协作模式试点评估（2027-01-01）
+
+**结果**：阶段 2 完成并 Release `AI-STREAM-V2-01-R1`（human 2027-01-01，T032 会话授权记录）。
+- mall-ai：契约 PR main `19c4017`+tag **`contracts/ai v1.1.0`**；服务 PR main `3b7cab4`（SPEC-0041 Released 1.1.0 + Release record；canonical 回写 SPEC-0007 v1.3.0/§4.3 AI-ST-01..03、SPEC-0009 v1.1.0/AC-AIP-07、SPEC-0040 v1.0.1 harness-only 退役注记、ADR-0004 Accepted）。
+- gin：consumer PR main `7918738d`（SPEC-0042 approved 1.0.0 + consumer Release record；SPEC-0021 v1.3.0 §5.1 SSE2-AC-01..12、SPEC-0022 v1.1.0 A10；正式 tag 换绑+`--require-tag` PASS，make verify main 全绿）。
+- Q 链：Q1 基线定数（74/76/0.2→50/80/5，出口实测 TTFB p50 12.2–12.5ms **-83%**）、Q2 fake 端点 fixture、Q3 v1.1.0 minor、Q4 9 类词汇/interrupt 保留、Q5 场景驱动默认 mock、Q6 #1 关闭、Q7 `payload_json` additive（PRE-REVIEW BL-1 引出）。
+- 门链实录：SPEC/ADR 批准（T009）→ C-B 冻结 `e52bc1c`（T011）→ 两仓并行（Phase 4/5）→ T029 联合复核 → 独立 CODE-REVIEW APPROVE WITH COMMENTS（F1–F5 处置完毕）→ 契约先行合并打 tag → 两仓换绑 → 独立合门。
+
+**协作模式试点观察行（§10.17/§10.21 约定格式）**：
+- L-A 跨仓变更：**1 次**（C-B v1.1.0）。additive=**1/1**（C-A 仅新增 optional 字段，经 Q7 human 授权）；破坏性联改=**0**；重绑=**0**。
+- 机制门战果：pre-main guard 双向实测拦截；BINDING draft→frozen→formal 全链留痕；双侧 CDC 7/7 同源。
+- 发现的问题（如实）：① gin 会话完成但未推送即回报"工作区干净"，root T029 实测发现后代推——**交接格式"是否已 push"字段必须强制**；② root 三次把验证退出码藏进管道导致假绿/假消息（gin tidy、check-contracts、commit message 反引号），均已纠正并在提交说明留痕——规则文件补一条"验证命令禁管道掩码退出码"；②' 上一条 commit message 声称了未落地的 open-work/tasks 更新（锚点失配静默失败），以更正 commit 如实补记；③ reviewer 子代理两次 429 熔断（环境），间隔后重试成功；④ mall-ai 的 contracts README 状态行由 root 改 1 行（非 cb/ 内容，冻结未破坏，已记录）。
+- canonical 回写分工偏差：0042 的 0021/0022 回写与 Release record 实际由 root 代做（gin 会话交接文本把该项划给联合阶段）——可接受但下阶段应改进：仓会话在交接清单中显式列出"回写是否完成"，root 只补位不作默认。
+- 结论：**§10.17 三项假设全部获得正/负向有效证据**（假设 1 成立：brief+冻结 SHA 后两仓全程无接口假设冲突与返工；假设 2 成立：lead 直接实现 + 独立审查两次都发现真问题（BL-1、未推送），流水线未启用零角色开销；假设 3 成立：起点声明/驻留约定消除了目录"消失"困惑，但 push 纪律需强制字段）。试点模式**继续有效，带两处规则微调**（push 字段强制化、禁管道掩码退出码），阶段 3 前由 human 决定是否采纳入 live 文档。
