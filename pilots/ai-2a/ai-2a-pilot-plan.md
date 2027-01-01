@@ -268,3 +268,15 @@ human 通过 ask-question 答复（D-7 范围外本轮新增裁决，均记录�
   - mall-ai 分支 `d4-api-v2` → main `b16edc3`：业务 C-C 导入切 `.../api/v2/gen/mall/v1`，`go.mod/go.sum` 锁 `gin api/v2 v2.0.0`（无 replace）；文档同步远程推送状态。
   - 远端解析验证：`go mod download github.com/lWoHvYe/gin-kratos-gorm/api/v2@v2.0.0` 成功（proxy）；gin 在无 replace 状态下 build/vet/test/test-race/arch/fmt-check/proto-guard/api-check 通过；mall-ai `make verify` 通过（本地 cache）。
 - **未覆盖**：未在全新干净 clone/CI/Docker 环境重跑（本机 cache 与网络条件）；镜像构建仍未实测；其余 P0/阶段后续不变。
+
+### 10.12 提案 §12 决定 1–6 的人类裁决与下一步启动（2027-01-01）
+
+human 通过 ask-question 逐项裁决（不捆绑）：
+1. **§12-1 重做授权 ADR**：✅ 批准（框架能力验证目标、整层重写/直接切换授权、提案 §2 不变量清单确认）。
+2. **§12-2 SPEC-0039/ADR-0056 supersede**：✅ 批准按 §7a 完整包执行（含 AI-CSB-01..06 逐条映射、SPEC-0007 §4.1/§9 同步、索引与悬崖等效披露）。
+3. **§12-3 Phase 10 证据门改写**：✅ 批准（矩阵+评测证据齐备才可生产启用 multi-agent/路由；检查人/门=矩阵评审、Release record）。
+4. **§12-4 AI-READY-UAT-01 口径**：✅ 选 **A**（维持 live 为 known limitation，不阻断 v2 各阶段 Release；非生产试点）。
+5. **§12-5 C8/D6 RAG 管线**：✅ 选 **做**（RAG 管线迁移纳入 v2 范围；按提案 §6 排期为独立阶段 6 `AI-RAG-PIPELINE-01`，不混入 SPEC-0040 阶段 1；仍需后续阶段专项 spec/AC/验证）。
+6. **§12-6 §9 known gaps 债务规则**：✅ 批准（每条过期 gap 由阶段对应 change 判继承/关闭/顺延；未判定不得开始对应阶段 plan；汇总 open-work 快照）。
+
+**启动**：按提案 §12 末句与试点 §9.4，下一步在 mall-ai `specs/` 启动 **SPEC-0040 / AI-RUNTIME-V2-01（阶段 1）** 的原生 Spec Kit 流程（specify → clarify → plan → checklist → tasks → analyze → implement → converge）；本文件作为输入。阶段 1 范围按提案 §6：Eino v0.9.x 升级（含破坏面改造）+ runtime 包与中性契约类型 v0 + 验证基建；**不改对外行为**；RAG 管线属阶段 6 不纳入本阶段实现。后续高风险门/独立审查/人类批准按各仓规则执行。
