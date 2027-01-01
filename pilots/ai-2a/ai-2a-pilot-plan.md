@@ -511,3 +511,13 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 4. **流程改进采纳**：后续每个 change 的 plan 阶段必须机械跑一遍"提案 §6/§14.3 下一行出口条件 + 前置条件"核对清单（拟入 live §3 brief 字段或仓内 checklist 模板），防止第三次复发。
 
 **排期更新**：3 → 4' → 4 → **[冻结包 → 栈验证] → 5 → 6**；pilot 一页总结仍按 §6 于阶段收尾时出。
+
+### 10.30 阶段 5 前置两闸完成登记（pilot §10.29 ①+②，2027-01-02）
+
+- **闸①（eval 基线冻结）**：DONE。冻结件=0045 packet `contracts/eval-freeze.md`（数据集/指标/容差三元组 + 阶段 5 出口 token 放大口径 1.5×/2.5×p95 + usage 预算基线），数据集锚 8 项 `baselines/eval-datasets.sha256`；三面真栈实测 ai-eval 27/30=90%、rag hit@5 5/5、pref 3/5、guardrails 维持 Q6=a；**数字经 human 批准**；live 口径正式修订为"本机真栈 live 基线已冻结；VM/云侧仍未验证"。偏离"阶段 4 末"时点已在 §10.29 登记，本节为闭环位。
+- **闸②（真栈验证 pass）**：DONE。HITL 真栈全链（真实模型 suspend→agent-state checkpoint→check→resume→SAVED）×2 绿；护栏误拦抽查零误拦+计数正样本；双侧 CDC（mall-ai provider + gin consumer @66358e9b）合跑绿。**真栈独获三缺陷已修**（mall-ai：kratos 1s 服务器默认超时→显式 120s 单源可配；审核运行工具身份注入缺失；Start 挂起语义义务化），另**一跨仓缺陷立 brief 交 root**（gin BFF→ai 客户端 1s 默认超时 + admin UI Start 早于 turn-done 竞态，`specs/0045-hitl-v2/cross-repo/bff-ai-timeout.md`，owner gin，expiry=阶段 5 出口前）。
+- **运营债清单**：归零=真栈环境契约入库（RUNBOOK/override）、闸②三件；显式留账=①gin brief；②storefront-ai-context SSR fetch 绕过 route-mock 的测试环境债；③stream-v2 第 3 例 mock 剧本依赖（spec 自注联合阶段 re-baseline）；④VM/云侧未验证（不冒充）。
+- **合入**：mall-ai main merge `fe27c0f`（分支 `0045-stage5-gates`；轻量 delta 评审 gates-review2 两轮：REQUEST CHANGES 2MJ+6MN→全部关闭→**APPROVE 0 剩余**；默认全量 14 包绿 + make verify rc=0）。
+- **纪律提案（拟入 live §3/§4，待 human 采纳）**：本闸复盘沉淀两条机制——(a) commit message 生成前必须核 `git show --stat`，patch 脚本失败必须使同批提交整体中止（"超前宣称"第四次同物种后的机制化）；(b) 跨仓验证类工作开局先落"环境契约正本"（RUNBOOK/配置指向），禁止继承历史默认值。
+- **凭证卫生登记**：本闸会话曾有一次 awk 失误致两行 API key 入会话日志（未落仓未外传），human 已获轮换建议；运行时凭证文件（stack.env/.admintk）随本闸收栈删除。
+- **排期**：§10.29 执行序 [冻结包→栈验证] 完成；**阶段 5（拟号 SPEC-0046 / `AI-AGENT-SPLIT-01`）gate open**，启动与范围由 human 决定。
