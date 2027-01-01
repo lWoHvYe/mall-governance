@@ -22,15 +22,15 @@
 | `governance/ownership-matrix.md` | 跨域所有权矩阵（**仅指针**，指向各域 owner 仓的权威资产） |
 | `adr/` | 跨仓 ADR（独立起册，编号从 0001 起，不回链各仓内部 ADR 序列） |
 | `pilots/ai-2a/` | AI 2A 试点顶层方案（已批准）与试点记录（§10 append-only） |
-| `scripts/check.sh` | 机械 guard：禁契约副本目录/文件、仓内相对链接检查。本地手跑；尚未验证已挂入远端必需检查 |
+| `scripts/check.sh` | 机械 guard：禁契约副本目录/文件、仓内相对链接检查。本地手跑；尚未挂入远端必需检查（2027-01-01 核对三仓 main 无 branch protection/rulesets） |
 
 ## 变更程序
 
 - **目标形态（启用分支保护后）**：变更走 PR + 人类批准；分支保护 + 必需审查；Agent 不得自批。
-- **当前形态（2027-01-01）**：远端 `origin` 已建立并推送；本工作区尚未验证分支保护/必需审查配置，落账仍以“人类在会话中的明确批准 + commit message 记录批准来源”为审批留痕；同等禁止 Agent 自批、禁止夹带未批准条款。
+- **当前形态（2027-01-01）**：远端 `origin` 已建立并推送；分支保护/必需审查尚未启用（2027-01-01 核对三仓 main 均无 protection/rulesets），落账仍以“人类在会话中的明确批准 + commit message 记录批准来源”为审批留痕；同等禁止 Agent 自批、禁止夹带未批准条款。
 - 引用本仓规则的项目/仓按**锁定的 commit SHA**引用（L1.8 可锁定分发）；更新走独立同步 PR，各仓按本仓规则吸收。
 
 ## 与相邻仓的关系
 
 - `../gin-kratos-gorm`：业务主仓 + gateway/admin BFF；治理经验来源仓，`docs/HISTORICAL.md` 登记其迁出文件的指针。
-- `../mall-ai`（已建立）：ai 服务与 ai 域契约/canonical 的 owner 仓；阶段 1 / SPEC-0040 已 Release `AI-RUNTIME-V2-01-R1`（状态见 mall-ai `specs/README.md` 与 Release record）。
+- `../mall-ai`（已建立）：ai 服务与 ai 域契约/canonical 的 owner 仓；阶段 1–3 已 Release（`AI-RUNTIME-V2-01-R1` / `AI-STREAM-V2-01-R1` / `AI-SESSION-V2-01-R1`；最新契约 `contracts/ai v1.2.0`）；B4 Guardrails（SPEC-0044）gate open，待 human 启动（状态见 mall-ai `specs/README.md`、Release record 与 pilot §10.26）。
