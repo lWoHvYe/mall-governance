@@ -312,3 +312,4 @@ human 2027-01-01 指示：开始阶段 2 前先处理准备工作及遗漏项。
 - **卫生**：`git worktree prune` 清理 gin 的 3 个指向已不存在路径的陈旧 worktree 元数据。历史 `.tmp/review`（如 AI-2A-P1 scratch）不是阶段 1 证据，未自动删除；阶段 1 的 `.tmp/review/AI-RUNTIME-V2-01/` 已按 AGENTS 清理。历史证据需由对应 change 所有者确认后清理。
 - **检查**：`bash scripts/check.sh`、`git diff --check` 通过；治理仓记录提交并推送。
 - **补记（2027-01-01）**：进一步清理 gin `.tmp/review/AI-2A-P1/scratch`（旧 detached worktree 与 tag-test bare repo，共约 116M；worktree 状态干净、日志保留），仅保留该目录下的 P1 验证日志；其他历史 `.tmp/review` 目录（AI-2A-P0、AI-RUNTIME-V2-DESIGN 等）不是阶段 1 产物，未自动删除，待对应 change 所有者确认。
+- **补记更正（2027-01-01）**：上条“共约 116M”为重复计数误记；清理前 `AI-2A-P1` 目录实际约 66M（detached worktree 约 16M + tagtest bare repo 约 50M），两者已移除，P1 日志保留；其他历史 review 目录未动。
