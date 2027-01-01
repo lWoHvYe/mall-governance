@@ -484,3 +484,11 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 - **出口**：SPEC-0043 已 Release（mall-ai main `a2fbd04`，tasks 0 未勾，Release record 完整，`.tmp` 证据已按 AGENTS 清理）。D3 键决策表按提案 §4-D3 原样定死（history/使用记录入服务端 scope、lease/action 键不变、BFF 铸造不变、Q1=a 使用记录随 history、Q2=a 每用户 16 窗口 LRU、Q6=B → C-A **v1.2.0**（契约切片 `febda8c`+tag））。悬崖披露与在途处置入 Release record；吸收 SPEC-0039/ADR-0002 承接（AI-CSB-01..04/06）；SPEC-0007 #2/#3 与 gap #6 处置见 0043 包与 §9 注记（未再核查逐条，抽查以 0043 release record 为准）。
 - **观察**：阶段 3 会话全程在 mall-ai 工作区自治完成（起点声明/驻留/契约切片先行第二次实战，排序死结未再出现）；遗留治理位=本条出口记录与 change-delta pending 残留（root L-B 修正 `mall-ai main` 后续提交）——即"仓会话携带治理回写"仍未完全内建，SPEC-0044 交接清单按 §4 新规显式要求。
 - **B4 开闸（按 §10.25 裁决）**：SPEC-0044 / `AI-GUARDRAILS-01`，mall-ai 单仓（middleware 扩展点承载输入注入检测/输出 PII·价格·承诺拦截/动作前置策略钩子；还债对象=toolAwareModel 自研包装层与 WrapModel 风险面）。工作区=mall-ai，分支 `0044-guardrails-middleware`，起点=origin/main；风险分级中高（安全入口），PRE-REVIEW 无豁免；范围外=模型驱动 HITL（阶段 4）、B1/B2。
+
+### 10.27 阶段 3.5（AI-GUARDRAILS-01-R1）出口记录 + 阶段 4 前置状态（2027-01-01）
+
+- **出口**：SPEC-0044 已 Release（mall-ai main merge `e1a3598`，分支 HEAD `76d1a8a`；`AI-GUARDRAILS-01-R1`，human T017 批准）。三类护栏经 v0.9 Handlers（非 deprecated Middlewares）挂载并**默认开启**（`AI_GUARDRAILS_ENABLED`，关闭=阶段 2 直通回退，等价锚定）；还债两笔定格——A：toolAwareModel→WrapModel 迁移（parity 逐帧+双 digest+服务面哨兵），B：破坏面 #2 checkpoint 工具继承以真 checkpoint 写→Resume 用例定稿（矩阵行落位）。C-A/C-B **零改动**（单仓 L-B 文档面除外）。三门槛+直通时延门（阶段 2 Q1 口径）实测入 Release record；`make verify` 于 Release HEAD rc=0 且护栏 eval 已固 CI 门。
+- **治理回写自携（§10.26 教训项闭环）**：本单全部 canonical 回写由 mall-ai 会话自携完成——SPEC-0006 v1.3.0 §4.2 `AI-GD-01..06`+§9 注记、SPEC-0044 Release record、open-work F1 CLOSED 定格、specs/README/README 状态行、本条出口记录；未再出现"仓会话留治理位给 root"的残留。§10.26 观察项就此关闭。
+- **治理级教训（登记，供后续安全类 change 复用）**：CODE-REVIEW 抓出最重缺陷为**生产装配断链**（设置写入无消费点，harness 测试直连构造掩盖未挂载，三门槛全绿但功能整体不生效）。规则提炼：**安全/开关类 capability 的回归必须包含一条走产品装配路径（NewService/构造函数链）的哨兵用例**，仅有 seam 直连测试不构成"已挂载"证据。
+- **观察项移交阶段 4**：denied 计数随 checkpoint/resume 重放非幂等（观察）、护栏开启面的真实 live 证据（§12-4 A 同口径 N/A）、规则词表首发需线上误拦观察期；矩阵残留复验点=HITL 事件面在真 checkpoint 载荷下的行为回归（阶段 4 spec 承接）。
+- **排期状态（§10.25 执行序 3 → 4' → 4）**：4'（B4 Guardrails）**已完成**；下一闸=阶段 4 模型驱动 HITL（含 interrupt 事件面），gate open，启动与否及范围由 human 决定。

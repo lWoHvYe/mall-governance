@@ -88,4 +88,6 @@ human 最终决定权；WIP=1 一 change 一 outcome；各仓独立提交/合入
 
 阶段 2（`AI-STREAM-V2-01`）已完成首个真跨仓（L-A）试点并 Release（`AI-STREAM-V2-01-R1`，2027-01-01）：契约切片先行、两仓并行、起点声明/驻留约定、机制门均有实证；评估与遗留见 pilot-plan §10.22/§10.23；两项试点产出的规则微调（交接强制"是否已 push"+回写逐项字段、验证命令禁管道掩码退出码）**已采纳**于 §4/§7（commit 877a9d4）。试点不降低任何高风险门；规则调整仍由 human 决定。
 
-阶段 3（`AI-SESSION-V2-01`，SPEC-0043）已完成并于 2027-01-01 Release（`AI-SESSION-V2-01-R1`）：mall-ai 单仓自治交付（服务端会话 scope 键迁移、Redis 状态悬崖）；出口记录与观察见 pilot-plan §10.26。B4 Guardrails（SPEC-0044 / `AI-GUARDRAILS-01`）已由 human 开闸，位于阶段 3 与阶段 4 之间，待启动；阶段 4（模型驱动 HITL）尚未启动。
+阶段 3（`AI-SESSION-V2-01`，SPEC-0043）已完成并于 2027-01-01 Release（`AI-SESSION-V2-01-R1`）：mall-ai 单仓自治交付（服务端会话 scope 键迁移、Redis 状态悬崖）；出口记录与观察见 pilot-plan §10.26。B4 Guardrails（SPEC-0044 / `AI-GUARDRAILS-01`）已由 human 开闸，位于阶段 3 与阶段 4 之间，待启动。
+
+阶段 3.5（`AI-GUARDRAILS-01`，SPEC-0044）已完成并于 2027-01-01 Release（`AI-GUARDRAILS-01-R1`）：mall-ai 单仓自治，三类护栏经 v0.9 Handlers 挂载默认开启；还债两笔（迁移等价、checkpoint 工具继承面）定稿；**治理回写全程由该仓会话自携完成**（§10.26 教训项闭环，含本指针文件与 pilot §10.27 由执行会话提交），并沉淀一条治理级规则候选：安全/开关类 capability 的回归必须含产品装配路径哨兵用例。阶段 4（模型驱动 HITL）gate open，尚未启动。
