@@ -460,3 +460,12 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 **成本如实**：root 会话 49 轮、审查 429 两轮熔断、人类决定点 20+；后期主动做减法（root AGENTS 135 行→入口指针）。
 
 **阶段 3 基线**：`AI-SESSION-SCOPE-V2-01`（SPEC-0043）按路由属 **mall-ai 单仓**（session 键权威在 mall-ai，gin 无必须跟进改动），直接开 mall-ai 工作区执行，root 仅保留人类裁决与出口记录位。要点：D3 键决策表 spec 前定死（提案 §4-D3）；核对 ADR-0002 的 AI-CSB 映射承接；SPEC-0007 #2/#3 承接判定（§12-6，plan 前）+ gap #6 关闭路径；高风险门全开（PRE-REVIEW 无豁免、真 Redis seam ×2、race、跨用户/跨上下文负例、悬崖披露入 Release record）；沿用阶段 2 的新纪律（起点声明/驻留/push 字段/禁管道掩码）。
+
+### 10.24 阶段 3 开闸交接摘要（2027-01-01，供新 mall-ai 工作区会话使用）
+
+- **任务**：`AI-SESSION-V2-01`（SPEC-0043，session scope 键迁移）。路由判定=**mall-ai 单仓**（键权威在本仓；gin/BFF 请求形状不变，SPEC-0021/0022 无必须跟进）；不拉 root 控制面，仅人类裁决与出口记录留治理位。
+- **先读**：本仓 AGENTS（文件头版本为准）+ 宪法 + mall-governance `governance/ai-2a-workspace-collaboration.md`（live 规则，含新采纳的 §4 push/回写字段与 §7 禁管道掩码纪律）+ pilot §10.22/§10.23 + 提案 §4-D3。
+- **继承状态**：main 含阶段 1/2 全部回写；`contracts/ai v1.1.0`（tag）、C-B `cb/` 场景 7 个、AI-ST-01..03/AC-AIP-07/SSE2-AC-01..12 家族在位；起点=origin/main，fetch 后声明。
+- **硬要求**：D3 键决策表从提案原样定死不留开放；核 ADR-0002 对 AI-CSB-01..06 的"阶段 3 承接"承诺兑现路径；§12-6 先判 SPEC-0007 #2/#3（继承或顺延）与 gap #6 关闭条件；**首个真破坏性状态悬崖**——旧键不迁移/切换即失效，需 fail-closed 语义、排空披露、跨用户/跨上下文负例、真 Redis seam 同 head ×2 + race、PRE-REVIEW 无豁免；出口量化口径延续 §5-4。
+- **纪律**（§10.23 教训内建）：分支 `0043-session-scope-v2` 起点声明；驻留不回切；验证退码不吞（PIPESTATUS）；回报含 push 状态与回写逐项；Q 逐项 ask-question 不捆绑；证据入 `.tmp/review/AI-SESSION-SCOPE-V2-01/` 合后清理。
+- **环境**：redis-stack 容器（历史 16379/TEST_REDIS_ADDR）；dev-env GOPROXY=off；GitHub 22 堵塞时走 ssh.github.com:443（known_hosts 放仓 `.tmp/ssh/`，流程见根入口文件）。
