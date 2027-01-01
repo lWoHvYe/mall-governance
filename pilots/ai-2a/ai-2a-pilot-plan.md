@@ -478,3 +478,9 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 - **§6 行 2（阶段 2）出口**：端点形态 fixture 入库（Q2 修订为本地 fake 端点录制 3 件+脱敏门）、TTFB 定数并实测（74→目标≤50ms，出口 12.2–12.5ms）、§8 行 1/行 3 supersede 经 human（AI-ST-01..03 + AC-AIP-07，§4.1 映射在位）、AI-TA-01/07/12 回归、storefront/admin-web 同步切换（真栈全链重定为已披露观察项）=**5/5 达成（两处口径经裁决修订）**。
 - **§14.3 推荐加项对账**：唯一欠账=**B4 Guardrails 中间件层**（提案建议"随阶段 2，middleware 就位即做"）——阶段 2 范围取自 §6 行 2，未纳入 B4，且 v0.9 middleware 扩展点前提亦未建立。属提案与执行间的真实缝隙（推荐项未进阶段 spec），登记为流程观察：后续阶段 specify 时须把 §14.3 的"随阶段 X"项显式纳入或书面改排。其余 B1/B2（v2.x 首批）、B3（随阶段 5）、B5/B6（依赖阶段 3 完成后）、B7/B8/B9（观察池）无到期欠账。
 - **B4 排期裁决（human 2027-01-01）**：**阶段 3 之后、阶段 4 之前独立插入轻量 change**——暂名 SPEC-0044 / `AI-GUARDRAILS-01`（输入侧注入检测、输出侧 PII/价格/承诺话术拦截、动作前置确定性策略钩子；用 v0.9 middleware 承载，"就位"前提由该 change 自建；风险中高：安全入口）。理由：不污染阶段 3 的纯状态键手术归因（WIP=1），且必须在 D4 模型驱动 interrupt 扩大动作面之前到位。执行序更新为：**3 → 4'（guardrails）→ 4（HITL）→ 5 → 6**。
+
+### 10.26 阶段 3（AI-SESSION-V2-01-R1）出口记录 + B4 开闸（2027-01-01）
+
+- **出口**：SPEC-0043 已 Release（mall-ai main `a2fbd04`，tasks 0 未勾，Release record 完整，`.tmp` 证据已按 AGENTS 清理）。D3 键决策表按提案 §4-D3 原样定死（history/使用记录入服务端 scope、lease/action 键不变、BFF 铸造不变、Q1=a 使用记录随 history、Q2=a 每用户 16 窗口 LRU、Q6=B → C-A **v1.2.0**（契约切片 `febda8c`+tag））。悬崖披露与在途处置入 Release record；吸收 SPEC-0039/ADR-0002 承接（AI-CSB-01..04/06）；SPEC-0007 #2/#3 与 gap #6 处置见 0043 包与 §9 注记（未再核查逐条，抽查以 0043 release record 为准）。
+- **观察**：阶段 3 会话全程在 mall-ai 工作区自治完成（起点声明/驻留/契约切片先行第二次实战，排序死结未再出现）；遗留治理位=本条出口记录与 change-delta pending 残留（root L-B 修正 `mall-ai main` 后续提交）——即"仓会话携带治理回写"仍未完全内建，SPEC-0044 交接清单按 §4 新规显式要求。
+- **B4 开闸（按 §10.25 裁决）**：SPEC-0044 / `AI-GUARDRAILS-01`，mall-ai 单仓（middleware 扩展点承载输入注入检测/输出 PII·价格·承诺拦截/动作前置策略钩子；还债对象=toolAwareModel 自研包装层与 WrapModel 风险面）。工作区=mall-ai，分支 `0044-guardrails-middleware`，起点=origin/main；风险分级中高（安全入口），PRE-REVIEW 无豁免；范围外=模型驱动 HITL（阶段 4）、B1/B2。
