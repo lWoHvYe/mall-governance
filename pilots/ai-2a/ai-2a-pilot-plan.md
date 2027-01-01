@@ -391,3 +391,20 @@ human 2027-01-01 要求以 Senior 视角系统复审治理文件与多工作模�
 3. SPEC-0038 Release record 中 `make tmp-check OK` 行为历史事实，保留不改。
 
 **检查**：mall-ai `make verify`（移除 tmp-check 后）PASS、仓内相对链接 0 broken；gin `governance_check --base origin/main` PASS（2 历史迁移 WARN）；`scripts/check.sh` OK；各仓 `git diff --check` OK。阶段 2 仍未启动；本节只涉及治理/文档/构建辅助目标调整，无产品行为变更。
+
+### 10.20 多仓核心问题的机制化修正 + 阶段 2 机制交付清单（2027-01-01，human 批准三项）
+
+human 2027-01-01 复审指出：多仓是必然，但方案不应把注意力全押在跨仓协调上，且现有方案未必完全合理。对照主流实践（CDC 契约测试=“polyrepo 跨仓边界的编译期类型检查”、Expand-Migrate-Contract、版本化+发布顺序、meta-repo 轻量工作区）自查出三处失衡，全部批准修正：
+
+1. **跨仓分级（live 文档 §2.1）**：L-A 接口/行为耦合（另一仓必须跟进）→ 完整控制面流程；L-B 指针/文档同步 → 各仓纯文档通道，一行交叉引用，不进控制面、不需要 brief；L-C 只读引用 → 零流程。判据问题（§2 五条）与重量级问题解耦，防止廉价工作仪式化。
+2. **机制优先（live 文档 §3 + 两仓 §0.1 摘要）**：L-A 的兼容安全由机制承接——contracts schema、scenarios/CDC、Draft SHA 绑定登记、`cross-check` 锁版一致性、各仓既有 gate；brief 承重收敛为冻结版本+合入顺序+多权威点同步清单。文字协议只补机制盖不到的部分。
+3. **契约切片分解（live 文档 §2.2）**：L-A 阶段先切薄契约切片（契约本体、版本发布、消费锁版重测）进控制面，其余实现按单仓切片在各仓工作区常规执行；root 不按整个阶段接管。
+4. **阶段 2 机制交付清单**（写入本记录，供阶段 2 tasks 引用；非本次执行）：
+   - `contracts/ai/` C-B v2 事件 schema 本体（事件集 `delta|tool_call|tool_result|interrupt|draft|attribution|usage|done|error` + turn_id，提案 D2），随契约工作流 §5 草稿→正式→tag；
+   - **scenarios/CDC**：事件场景文件按 canonical AC/supersession ID 可追溯（契约工作流 §5.6“阶段 2 起”兑现），provider（mall-ai conformance/集成）与 consumer（gin BFF 解析/前端事件处理）双侧使用；零基础设施文件形态即可（不引 broker）；
+   - **Draft SHA 绑定登记**：contracts/ai 草稿在消费方分支登记绑定 SHA，重绑/作废按 L1.4/L1.5 通知，形成可检查记录；
+   - **`cross-check` 目标**：mall-ai 与 gin 各加最小脚本/Make 目标，断言消费方 `go.mod`/绑定记录的 contracts/ai、api 版本 == 发布方实际 tag，纳入 `make verify` 或独立目标（阶段 2 定）；
+   - **EMC 声明**：本项目阶段 2–5 依 human 批准走"直接切换 + 整版本回滚"（提案 §6），Expand-Migrate-Contract 记 **N/A + 理由**（单团队、WIP=1 串行、排空窗口）；该决策的代价由上述机制门补偿——这正是 CDC/cross-check 必须在本阶段落地而非停留在设计的原因。
+5. 落点同步：live 文档 §2.1/§2.2/§3/§8、根入口摘要、mall-ai/gin §0.1 各加一条"机制优先与分级"。派生摘要同步不改版本号（无版本锁引用，权威在 live 文档）。
+
+检查随提交记录。阶段 2 仍未启动；本节是它的机制前提清单，不是实现。
