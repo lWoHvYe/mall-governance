@@ -65,7 +65,7 @@ L-A 决定冻结后，root 向各仓交接时 brief **必须持久化**到 ownin
 - **写前检查**：任何会话修改一个仓前先查 `git status`/未提交 diff；发现非己方改动，停手上报，不覆盖、不混提。
 - **状态新鲜度**：会话不依赖另一个会话的内存状态；别仓分支/tag/main 一律现查远端（`git fetch`/tag），引用带时间点。
 - **冲突裁决**：权威冲突、接口歧义、需要跨仓扩权 → 停下上报 root/human；单仓会话不静默改别仓假设。
-- **回报格式**（repo→root）：repo、branch、commit SHA、改动摘要、实际执行的命令与结果、blocker/限制、证据路径、是否 commit/push。root 必须亲自复核最终 diff 与验证，不只转发"通过"。
+- **回报格式**（repo→root）：repo、branch、commit SHA、改动摘要、实际执行的命令与结果、blocker/限制、证据路径、**是否已 commit/是否已 push（必填，缺项即交接不完整）**、**回写任务逐项状态（canonical 映射节/Release record/BINDING 行等：完成或明确移交，root 补位属例外须记录）**。root 必须亲自复核最终 diff 与验证，不只转发"通过"。
 
 ## 5. 易变事实入档纪律
 
@@ -82,6 +82,7 @@ L-A 决定冻结后，root 向各仓交接时 brief **必须持久化**到 ownin
 ## 7. 底线重申（详见 polyrepo 权威稿与各仓 AGENTS/宪法）
 
 human 最终决定权；WIP=1 一 change 一 outcome；各仓独立提交/合入；权威不复制（跨仓只留指针）；证据只放 owning 仓 `.tmp/review/<change_id>/` 且合入/放弃后清理、不提交；未执行的 live/fixture/演练不冒充已验证（N/A+原因）；不提交密钥与未脱敏数据；AI 写边界 draft→人工确认→业务 RPC。
+- **断言机械化的两条硬纪律（阶段 2 试点 §10.23 采纳）**：① 验证命令的退出码不得被管道吞掉（用 `${PIPESTATUS[0]}` 或先去管道），commit/回报中声称的每条"已验证"必须来自当次未掩盖的执行；② 凡"必须为真"的流程约束，尽早从 prose 升级为脚本断言（guard/self-test/字段必填），prose 只承载判断与范围。
 
 ## 8. 试点状态
 
