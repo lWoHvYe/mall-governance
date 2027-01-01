@@ -17,7 +17,7 @@
 
 | ID | 契约域 | 机器接口权威（owner 仓） | 行为权威（canonical） | 消费方 | 状态 |
 |---|---|---|---|---|---|
-| C-A | AIService gRPC（实测 16 RPC，Chat server-stream） | mall-ai `contracts/ai/api/proto/mall/ai/v1/ai.proto`（当前草稿 `d708b7a4` @ `p0-ca-aiservice-draft`；Q1-B1 `AICampaignDraft`/`AIPromotionRuleDraft` + Q2 `mall.ai.v1` + Q3 本地 Empty；无业务 proto 依赖；旧草稿 `2c6fcf0f` INVALIDATED） | mall-ai `specs/`（待迁） | gin-kratos-gorm gateway/admin（dev 分支 `p0-ca-draft-integration` @ `725718f` 重绑 B1 草稿） | **Q1–Q3 已裁决**；草稿待正式契约 PR 合入 mall-ai main 并发 `contracts/ai/v1.0.0`；消费方契约层联调已通过，真实 AI 服务待步骤 4 迁入 mall-ai |
+| C-A | AIService gRPC（实测 16 RPC，Chat server-stream） | mall-ai `contracts/ai/api/proto/mall/ai/v1/ai.proto`（v1.0.0 @ main `9718b4e`，本地 tag `contracts/ai/v1.0.0`；Q1-B1 `AICampaignDraft`/`AIPromotionRuleDraft`、Q2 `mall.ai.v1`、Q3 本地 Empty；无业务 proto 依赖；历史草稿 `2c6fcf0f` INVALIDATED） | mall-ai `specs/`（待迁） | gin-kratos-gorm gateway/admin（dev 分支 `p0-ca-draft-integration` @ `725718f` 仍绑草稿 `d708b7a4`，待步骤 4 切正式版） | **正式契约 v1.0.0 已随合入发布（本地 tag）**；消费方锁正式版重测与真实 AI 服务迁移待步骤 4 human 授权 |
 | C-B | SSE 事件契约 v2 / 中性契约词汇表 | mall-ai `contracts/ai/` | mall-ai `specs/`（提案 D1/D2） | gin-kratos-gorm BFF + frontend | planned（v2 阶段 2，首个增量契约谈判） |
 | C-C | 业务 gRPC（catalog/order/cart/aftersales/promotion/inventory 聚合读口） | gin-kratos-gorm `api/`（独立 Go module `github.com/lWoHvYe/gin-kratos-gorm/api`；`p1-api-module-split` 已合入 main，本地 tag `api/v1.0.0` @ `aba23a2`；远程推送待做） | gin-kratos-gorm `specs/` | mall-ai | **P-1 已合入并打本地 tag**（行为等价，记录见试点方案 §10.2/§10.3/§10.8） |
 | C-D | NATS 事件 `shop.catalog.product.changed.v1` | gin-kratos-gorm `internal/platform/events`（事件权威不迁） | gin-kratos-gorm | mall-ai 侧 consumer（订阅方迁） | active |

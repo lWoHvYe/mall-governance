@@ -158,7 +158,10 @@
 | Draft Snapshot SHA 登记与重绑 | ✅ P0 步骤 2（开发验证绑定 + 一次重绑） | 旧草稿 `2c6fcf0f` 曾由 gin 分支 `f2e6687`+`610c7a7` 绑定，因 Q1 语义变更按 L1.4 **INVALIDATED**；gin 分支 `725718f` 重绑到 Q1-B1 草稿 `d708b7a4`（go.mod 本地 replace）；仅开发分支，未进 main，未当正式版本 |
 | 子 Agent 发现契约缺口停下上报 / 设计缺陷首轮回上游 | ✅ 已闭环（Q1–Q3 裁决） | 类型归属清单发现真实共享类型是 `ResumeCampaignDraftRequest` 内嵌业务 `Campaign`/`PromotionRule` + 通用 `Empty`（非方案举例的 CartDraftReply）；停止语义定稿并上报 DRI，human 2027-01-01 裁决 Q1=**B1**（AI 域 typed 草案消息 `AICampaignDraft`/`AIPromotionRuleDraft`，移除业务 proto 依赖）、Q2=`mall.ai.v1`、Q3=本地 `Empty`；见 §10.8 |
 | 消费方按草稿 SHA 联调（开发验证） | 🟡 部分：契约层联调通过，真实服务端未迁 | gin `p0-ca-draft-integration` @ `725718f`（重绑 B1）：build/vet/test/test-race/arch/proto-guard 全绿；admin 增加 pb→AI 域草案载荷映射与字段级断言；真实 gRPC seam（gateway Chat 新路径 + admin StartCampaignDraft）通过（提供方为测试 server，非真实 AI 服务）；真实 AI 服务仍在旧契约，按 P0 步骤 4 迁移 |
-| 其余验证点（草稿分支长成正式 PR、正式版本发布、消费方锁版本重测、演进分级、3 轮收敛、规则锁定分发、独立上线等） | 未到达 | P0 后续 / 阶段 2 执行时追加；未发生项在出口总结记 N/A + 说明 |
+| 契约草稿分支直接长成正式契约 PR（无搬家） | ✅ P0 步骤 3 | mall-ai feature 分支 `p0-ca-aiservice-draft` 直接合入 main（无新分支/无草稿副本搬迁）；因 main 已含 L2 基线（`ce00493`），以 `--no-ff` merge commit `9718b4e` 独立合入 |
+| 契约包随合入发布正式版本 | ✅ P0 步骤 3（本地 tag） | 合入同一窗口打 annotated tag `contracts/ai/v1.0.0` @ `9718b4e`（本地；远程待推）；独立审查 `APPROVE WITH COMMENTS` 无 blocker；Q1-B1 语义变更已由 human DRI 裁决并经字段映射/校验语义核对 |
+| 消费方锁正式版重测后独立合 main | ⏳ 待 P0 步骤 4 授权 | 当前 gin dev 分支仅绑定草稿 `d708b7a4`（`725718f`）；尚未切 `contracts/ai/v1.0.0`、未重测、未合 gin main（human 选择步骤 4 先审后批）；真实 AI 服务待迁 mall-ai |
+| 其余验证点（草稿分支长成正式 PR后其余、正式版本发布、演进分级、3 轮收敛、规则锁定分发、独立上线等） | 部分完成/未到达 | 见 §10.9；未发生项在出口总结记 N/A + 说明 |
 
 ### 10.3 P-1 执行记录（2027-01-01）
 
@@ -215,3 +218,11 @@ human 通过 ask-question 答复（D-7 范围外本轮新增裁决，均记录�
 - mall-ai `p0-ca-aiservice-draft` commit `d708b7a4ec9f76fd35aca66183f4de1500fff91d`：重生成 Go（protoc 36.2 / 同 CI 插件版本）；contracts/ai 独立 `go.mod` 仅 require grpc/protobuf（无 gin api）；`go build ./...`/`go vet ./...`/`go mod verify` 通过。
 - gin `p0-ca-draft-integration` commit `725718f`：重绑草稿 `d708b7a4`；admin `ai_hitl.go` 将 confirm 请求中的业务 `pb.Campaign`/`pb.PromotionRule` 映射为 AI 域 `AICampaignDraft`/`AIPromotionRuleDraft` 发送 Check/Resume（业务保存仍用 C-C 类型）；新增字段级映射测试；`go build/vet/test ./...`、`make test-race`、`make arch fmt-check proto-guard` 通过。证据级别仍为契约层/测试 server seam，真实 AI 服务未迁移。
 - 影响：Q1-B1 属契约语义变更（超出 P0 行为等价范围），按流程已由 Contract DRI 明确裁决；草稿/联调可继续，但正式契约 PR 合入、`contracts/ai/v1.0.0` 发布、服务代码迁移（含 AI 服务适配 B1 + 重测）仍需正式评审与 human 批准。
+
+### 10.9 P0 步骤 3 执行记录（2027-01-01，已合入发 v1.0.0）
+
+- **授权**：human 2027-01-01 ask-question 选择“授权步骤 3；步骤 4 先审后批”。
+- **独立审查**：独立上下文 reviewer（`reviewer-ca`，只读）审 `mall-ai` 分支 `p0-ca-aiservice-draft`（a8a7d18 及前序 diff）与源契约/消费方映射；结论 **APPROVE WITH COMMENTS（无 blocker）**：Q1-B1/Q2/Q3 符合、25/25 源 AI 消息字段与 16/16 RPC 签名不变（仅 Resume 字段 5/6 按裁决改型）、新草案消息字段与 AI 内部 `campaignDraft`/`promotionRuleDraft` 字段名/顺序/类型一致（10/16）、生成代码可复现、standalone `go build/vet/test/mod verify/tidy -diff` 通过、无 gin 依赖。仅指出注释“draft”措辞等小项；已在合并前以注释/README 清理提交 `77c653b` 处理（API 语义/生成代码不变）。审查报告存档于 mall-ai `.tmp/review/AI-2A-P0-CA-B1/`（不提交）。
+- **正式合并与发布**：`contracts/ai` 最终内容 = 6 文件（`README.md`、`api/proto/mall/ai/v1/ai.proto`、2 个生成 Go、`go.mod`、`go.sum`）；`TYPE-INVENTORY.md` 已按内容边界移除（历史在 git）。`p0-ca-aiservice-draft` 直接合入 main，merge commit `9718b4e`（`--no-ff`；保留 main 已有 L2 基线 `ce00493`）；同窗口打本地 annotated tag `contracts/ai/v1.0.0` @ `9718b4e`。
+- **未做/边界**：未推远程（D-7b 本地先行）；未切 gin 消费方 main、未迁移 AI 服务代码/测试——均属步骤 4，待 human 另行批准；真实服务仍未实现 v1.0.0 契约（契约发布≠服务具备能力，L1.5），不得声称端到端完成。C-A 契约版本 v1.0.0；Mall-ai contract package只代表 schema。
+- **下一步**：向 human 报告并请求 P0 步骤 4 授权（gin 切正式版/锁依赖/重测后合 main；mall-ai 行为等价迁移 AI 服务与测试并适配 Q1-B1；此步骤含迁移/跨仓状态机高风险，需独立审查与真实联调证据）。
