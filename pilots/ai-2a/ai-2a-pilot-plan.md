@@ -330,3 +330,12 @@ human 2027-01-01 指出：之前“多仓写工作默认各仓 subagent、主战
 **社区依据**（2027-01-01 检索）：Cognition [Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) 认为可用形态是“额外 agent 贡献判断/调查，写入保持单线程”，并行 agent 会各自做隐含风格与边界决策；Claude Code [subagents 文档](https://code.claude.com/docs/zh-CN/sub-agents) 将高输出上下文隔离和并行只读研究列为最有效的用途，并提醒每个 subagent 都消耗独立 token/上下文。由此本次调整以“lead 直接工作 + 选择性独立审查/只读调查”为准。
 
 阶段 2 仍未启动；本更正只涉及协作与记录规则。
+
+### 10.16 工作区路由：单仓任务在单仓工作区执行（2027-01-01，human 反馈）
+
+human 2027-01-01 提出：非跨仓部分，可以直接打开对应仓工作区让 agent 在该工作区完成，可能比统一在根工作区编排更好。采用该方向：
+
+- **任务路由**：单仓内可完成的 Spec/plan/tasks、实现、测试、canonical/文档、repo-local Release record，直接在对应仓工作区会话按该仓 AGENTS 执行；不进入根工作区的跨仓流程，也不需要为它开 subagent 角色。根工作区只作为真正跨仓的控制面。
+- **真正跨仓的判定**（至少一项）：契约/接口变更及消费方适配（C-A/C-B/C-C、proto/OpenAPI/事件 Schema、消费方锁版/BFF/frontend）；端到端行为需要多个仓协同；canonical/ADR/所有权/阶段裁决改变多仓权威或指针；跨仓 Release/验证顺序/兼容/回滚矩阵；跨仓范围/分工/ownership 的人类裁决。
+- **执行保持单仓**：即使决定跨仓，冻结决定后，gin 锁版/指针等执行任务可在 gin 工作区完成，root 只给 cross-repo brief（change_id、决定来源、契约版本、允许路径、验收、测试、证据、是否 commit/push）。root 不把日常实现包装成各仓“角色”。
+- **落点**：工作区本地 `ai-2a/AGENTS.md` 新增 §0.1/§0.2 任务路由与 brief 规则；§3 明确只适用于真正跨仓任务。阶段 2 仍未启动；无产品代码变更。
