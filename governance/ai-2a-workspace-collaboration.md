@@ -46,6 +46,8 @@
 
 **机制优先**：跨仓安全由机械契约承接——事件/接口 schema 本体、scenarios/CDC 测试、Draft SHA 绑定登记、`cross-check` 锁版一致性、各仓既有 gate（proto-guard/api-check）——而非协调文字。文字协议只补机制盖不到的部分（范围、责任、停手条件）。
 
+**机制门最小化**：机械检查按实际发生过的失效模式增，不按完备性堆砌；能被现有门（go build 锁版、proto-guard、api-check、conformance）覆盖的不新建。裁剪决议见 pilot §10.21。
+
 L-A 决定冻结后，root 向各仓交接时 brief **必须持久化**到 owning 仓 change packet 的 cross-repo coordination 一节、PR 描述或 governance 记录；只存在于会话内的文本仅作草稿，不能作为执行依据（会话会结束/压缩）。brief 的承重收敛为三样：**冻结版本/tag/commit、合入顺序、多权威点同步清单**；其余字段按需：
 
 1. change_id、阶段、来源决定/ADR（含 human 批准状态）；
