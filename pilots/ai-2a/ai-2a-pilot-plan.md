@@ -469,3 +469,12 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 - **硬要求**：D3 键决策表从提案原样定死不留开放；核 ADR-0002 对 AI-CSB-01..06 的"阶段 3 承接"承诺兑现路径；§12-6 先判 SPEC-0007 #2/#3（继承或顺延）与 gap #6 关闭条件；**首个真破坏性状态悬崖**——旧键不迁移/切换即失效，需 fail-closed 语义、排空披露、跨用户/跨上下文负例、真 Redis seam 同 head ×2 + race、PRE-REVIEW 无豁免；出口量化口径延续 §5-4。
 - **纪律**（§10.23 教训内建）：分支 `0043-session-scope-v2` 起点声明；驻留不回切；验证退码不吞（PIPESTATUS）；回报含 push 状态与回写逐项；Q 逐项 ask-question 不捆绑；证据入 `.tmp/review/AI-SESSION-SCOPE-V2-01/` 合后清理。
 - **环境**：redis-stack 容器（历史 16379/TEST_REDIS_ADDR）；dev-env GOPROXY=off；GitHub 22 堵塞时走 ssh.github.com:443（known_hosts 放仓 `.tmp/ssh/`，流程见根入口文件）。
+
+### 10.25 提案对账：阶段 1/2 出口 vs §6/§14.3（2027-01-01，B4 排期裁决）
+
+按提案原文逐条对账：
+
+- **§6 行 1（阶段 1）出口**：Release AC 全量回归/conformance CI/矩阵 v0+破坏面清单=达成；"升级前 fixture replay"= clarify C 豁免（Release record 已载明修订），无静默缺口。
+- **§6 行 2（阶段 2）出口**：端点形态 fixture 入库（Q2 修订为本地 fake 端点录制 3 件+脱敏门）、TTFB 定数并实测（74→目标≤50ms，出口 12.2–12.5ms）、§8 行 1/行 3 supersede 经 human（AI-ST-01..03 + AC-AIP-07，§4.1 映射在位）、AI-TA-01/07/12 回归、storefront/admin-web 同步切换（真栈全链重定为已披露观察项）=**5/5 达成（两处口径经裁决修订）**。
+- **§14.3 推荐加项对账**：唯一欠账=**B4 Guardrails 中间件层**（提案建议"随阶段 2，middleware 就位即做"）——阶段 2 范围取自 §6 行 2，未纳入 B4，且 v0.9 middleware 扩展点前提亦未建立。属提案与执行间的真实缝隙（推荐项未进阶段 spec），登记为流程观察：后续阶段 specify 时须把 §14.3 的"随阶段 X"项显式纳入或书面改排。其余 B1/B2（v2.x 首批）、B3（随阶段 5）、B5/B6（依赖阶段 3 完成后）、B7/B8/B9（观察池）无到期欠账。
+- **B4 排期裁决（human 2027-01-01）**：**阶段 3 之后、阶段 4 之前独立插入轻量 change**——暂名 SPEC-0044 / `AI-GUARDRAILS-01`（输入侧注入检测、输出侧 PII/价格/承诺话术拦截、动作前置确定性策略钩子；用 v0.9 middleware 承载，"就位"前提由该 change 自建；风险中高：安全入口）。理由：不污染阶段 3 的纯状态键手术归因（WIP=1），且必须在 D4 模型驱动 interrupt 扩大动作面之前到位。执行序更新为：**3 → 4'（guardrails）→ 4（HITL）→ 5 → 6**。
