@@ -362,3 +362,13 @@ human 2027-01-01 指示：阶段 2 作为本次多仓/单仓/协作模式讨论�
 - 是否出现重复实现、上下文丢失、未授权跨仓修改或固定角色扩张。
 
 **决策与护栏**：阶段 2 出口（或 human 指定检查点）由 human 评估是否继续/调整该协作模式；成功标准不等于“agent 更少”，仍是阶段 2 的 Spec/AC、高风险预审/代码审查、真实契约兼容与 human 门全部满足。试点不降低任何门，不启动六角色/常驻多角色流水线，不同一 repo/worktree 并发写；在 human 结论前不推广为组织制度。**当前状态：尚未启动阶段 2（无分支/Spec/实现）。**
+
+### 10.18 阶段 2 前治理文件对齐（2027-01-01）
+
+按 human 指示检查各仓治理文件是否与阶段 1 Release、工作区路由和阶段 2 试点一致，发现并修正的偏差：
+
+- **mall-ai**：`AGENTS.md` 升至 v0.1.1，补齐 `ai-runtime`/SPEC-0040 Release 状态，新增单仓默认/lead 直接工作/选择性 subagent/跨仓升级与 brief 规则；角色表明确为职责帽非凡设角色；`README.md` 的“ai-runtime 尚未建立/P0 状态”更新为阶段 1 Released；L2 基线版本引用同步。commit `8968e12`。
+- **gin-kratos-gorm**：`AGENTS.md` 升至 v7.3.1，明确 AI 域 canonical 与 C-A/C-B 权威在 mall-ai，本仓只负责 C-C/API/BFF/frontend 及历史指针；`docs/ownership.md` 重写，移除旧的 platform owner/main agent + service agents 静态角色分工，改为路径 ownership、单 writer/integrator、选择性 subagent 与 C-A/C-B 跨仓边界；`specs/README.md` 同步 AI canonical 指针版本并登记 `ai-runtime` 指针。commit `bd724d0d`。
+- **mall-governance / 工作区**：ownership matrix 标记 C-B 阶段 2 为协作试点且尚未启动，Stage 1 head 改为“Release 时”快照，当前 AGENTS 版本同步；工作区本地 `AGENTS.md` 已补任务路由、cross-repo brief、路由默认非禁令、当前偏单仓事实与阶段 2 试点；本文件 §10.17 记录试点假设/观察项/退出护栏。治理 commit `e52ceb2`（本记录另提交）。
+- **验证**：mall-ai `make verify` PASS；mall-ai/gin/governance Markdown 相对链接 0 broken；gin `governance_check.py --base origin/main` PASS（2 条历史迁移 WARN）；`scripts/check.sh` OK；`git diff --check` OK。
+- 本次只改治理/说明文档与本机工作区 AGENTS，无产品行为或阶段 2 分支；阶段 2 仍待 human 启动。
