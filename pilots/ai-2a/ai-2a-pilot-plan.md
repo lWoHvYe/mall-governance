@@ -372,3 +372,22 @@ human 2027-01-01 指示：阶段 2 作为本次多仓/单仓/协作模式讨论�
 - **mall-governance / 工作区**：ownership matrix 标记 C-B 阶段 2 为协作试点且尚未启动，Stage 1 head 改为“Release 时”快照，当前 AGENTS 版本同步；工作区本地 `AGENTS.md` 已补任务路由、cross-repo brief、路由默认非禁令、当前偏单仓事实与阶段 2 试点；本文件 §10.17 记录试点假设/观察项/退出护栏。治理 commit `e52ceb2`（本记录另提交）。
 - **验证**：mall-ai `make verify` PASS；mall-ai/gin/governance Markdown 相对链接 0 broken；gin `governance_check.py --base origin/main` PASS（2 条历史迁移 WARN）；`scripts/check.sh` OK；`git diff --check` OK。
 - 本次只改治理/说明文档与本机工作区 AGENTS，无产品行为或阶段 2 分支；阶段 2 仍待 human 启动。
+
+### 10.19 Senior 复审与协作规则权威化（2027-01-01，human 批准）
+
+human 2027-01-01 要求以 Senior 视角系统复审治理文件与多工作模式协调，并批准四项执行 + 一项裁决：
+
+**新增权威 live 文档**：`governance/ai-2a-workspace-collaboration.md`（状态 pilot）成为工作区协作规则的权威版本，蒸馏并取代分散规则副本，覆盖：仓定位表、任务路由（单仓默认/跨仓判据/路由非禁令）、跨仓 brief（**必须持久化**到 owning 仓 change packet 的 cross-repo coordination 或 PR；多权威点行为变更须列同步清单与合入顺序）、多会话并发协调（写所有权交接声明、写前 `git status` 检查、别仓状态现查远端、冲突停手上报、回报格式）、易变事实入档纪律（只写标注时点的不可变快照+指针；AGENTS 版本引用不锁号）、subagent 选择性政策与角色帽重申、底线与阶段 2 试点状态。
+
+**派生副本调整**：
+- 根目录 `AGENTS.md` 降级为**入口指针（非权威，仓外本地文件）**，规则细节指向 live 文档；`mall-governance/AGENTS.md` 头部同步权威指向。
+- **mall-ai**：AGENTS v0.1.2——§0.1 补并发/写所有权、brief 持久化、多权威点同步要求并指向 live 文档；§7 按 human 裁决**移除 `.tmp` 顶层白名单**（对齐 gin v7.3.0，理由：gitignored 本地状态不应阻断构建/提交），Makefile 移除 `tmp-check` 目标与 build/test/vet/verify 依赖，删除 `scripts/check-tmp-layout.sh`；SPEC-0040 quickstart/plan 的 verify 口径注记同步（历史 Release 记录中的 tmp-check 保留为当时事实）。
+- **gin**：AGENTS v7.3.2——§0.1 指向 live 文档并补 SSE 多权威点（SPEC-0007 + contracts/ai + SPEC-0021/0022）同步清单与顺序、brief 持久化、并发协调要点；`docs/ownership.md` 维持重写后的路径 ownership。
+- **ownership matrix**：登记 live 文档指针；各仓 AGENTS/Constitution 版本引用改为“以各仓文件头为准”。
+
+**标记未顺手改的项（决策记录）**：
+1. mall-ai 宪法 AI-4 示例 `api/v1.0.0` 已过时（现状 `api/v2.0.0` 权威）——宪法修订须 human 批准，留待下一次宪法修订或首个触碰 AI-4 的 change 一并处理，不单独静默改。
+2. gin `specs/README.md` 内部 seckill 版本自相矛盾（头部 v1.5.0 vs 模块表行 v1.3.0，先期存在）——属 gin 纯文档债，在 gin 工作区按其“纯文档直接改”通道处理，本记录只标记。
+3. SPEC-0038 Release record 中 `make tmp-check OK` 行为历史事实，保留不改。
+
+**检查**：mall-ai `make verify`（移除 tmp-check 后）PASS、仓内相对链接 0 broken；gin `governance_check --base origin/main` PASS（2 历史迁移 WARN）；`scripts/check.sh` OK；各仓 `git diff --check` OK。阶段 2 仍未启动；本节只涉及治理/文档/构建辅助目标调整，无产品行为变更。

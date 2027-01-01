@@ -31,6 +31,7 @@
 
 ## 长期权威分布（防第二事实源）
 
+- **工作区协作规则（live，pilot）**：本仓 `governance/ai-2a-workspace-collaboration.md`（2027-01-01 human 批准为权威版本）；根目录 `AGENTS.md` 与各仓 AGENTS §0.x 是派生摘要，冲突以 live 文档为准。
 - ai 域 canonical spec / ADR 历史：见上表；gin-kratos-gorm `specs/README.md` 对已迁条目留“权威已迁至 mall-ai”指针行，不保留正文副本（试点方案 §5）。
 - gin-kratos-gorm 仓内文件路径 ownership（非静态角色）：该仓 `docs/ownership.md`，属 L2 层，不入本矩阵。
-- 各仓自身开发规则：各自 Constitution/AGENTS（gin-kratos-gorm = Constitution v9 / AGENTS v7.3.1；mall-ai = Constitution v0.1.0 / AGENTS v0.1.1；mall-governance = `AGENTS.md` 2027-01-01 新增）。
+- 各仓自身开发规则：各自 Constitution/AGENTS，**版本以各仓文件头为准**（本矩阵不锁版本号，避免 bump 连锁过时）。

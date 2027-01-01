@@ -17,6 +17,7 @@
 | 路径 | 内容 |
 |---|---|
 | `AGENTS.md` | 治理仓 Agent 规则：只记录、不写正文；人类门、append-only、subagent 与收尾检查 |
+| `governance/ai-2a-workspace-collaboration.md` | 工作区协作规则 **live 文档**（pilot，human 2027-01-01 批准为权威版本）：任务路由、跨仓 brief、并发协调、subagent 政策、易变事实入档纪律 |
 | `governance/polyrepo-governance-design-overview.md` | 多仓治理唯一权威稿（L0/L1/L2/L3，2027-01-01 自 gin-kratos-gorm 迁入） |
 | `governance/ownership-matrix.md` | 跨域所有权矩阵（**仅指针**，指向各域 owner 仓的权威资产） |
 | `adr/` | 跨仓 ADR（独立起册，编号从 0001 起，不回链各仓内部 ADR 序列） |
