@@ -21,7 +21,7 @@
 | `governance/ownership-matrix.md` | 跨域所有权矩阵（**仅指针**，指向各域 owner 仓的权威资产） |
 | `adr/` | 跨仓 ADR（独立起册，编号从 0001 起，不回链各仓内部 ADR 序列） |
 | `pilots/ai-2a/` | AI 2A 试点顶层方案（已批准）与试点记录（§10 append-only） |
-| `scripts/check.sh` | 机械 guard：禁契约副本目录/文件、仓内相对链接检查。本地手跑；推远程后挂必需检查 |
+| `scripts/check.sh` | 机械 guard：禁契约副本目录/文件、仓内相对链接检查。本地手跑；尚未验证已挂入远端必需检查 |
 
 ## 变更程序
 

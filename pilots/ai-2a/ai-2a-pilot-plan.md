@@ -311,3 +311,4 @@ human 2027-01-01 指示：开始阶段 2 前先处理准备工作及遗漏项。
 - **过期事实修正**：`README.md` 修正“尚无远端/ mall-ai 待建”的旧描述（远端已建立并推送；mall-ai 已 Release 阶段 1；分支保护/必需审查未在本工作区验证）；`governance/ownership-matrix.md` 更新 C-A/C-C 当前状态与各仓 AGENTS 版本引用。
 - **卫生**：`git worktree prune` 清理 gin 的 3 个指向已不存在路径的陈旧 worktree 元数据。历史 `.tmp/review`（如 AI-2A-P1 scratch）不是阶段 1 证据，未自动删除；阶段 1 的 `.tmp/review/AI-RUNTIME-V2-01/` 已按 AGENTS 清理。历史证据需由对应 change 所有者确认后清理。
 - **检查**：`bash scripts/check.sh`、`git diff --check` 通过；治理仓记录提交并推送。
+- **补记（2027-01-01）**：进一步清理 gin `.tmp/review/AI-2A-P1/scratch`（旧 detached worktree 与 tag-test bare repo，共约 116M；worktree 状态干净、日志保留），仅保留该目录下的 P1 验证日志；其他历史 `.tmp/review` 目录（AI-2A-P0、AI-RUNTIME-V2-DESIGN 等）不是阶段 1 产物，未自动删除，待对应 change 所有者确认。
