@@ -492,3 +492,11 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 - **治理级教训（登记，供后续安全类 change 复用）**：CODE-REVIEW 抓出最重缺陷为**生产装配断链**（设置写入无消费点，harness 测试直连构造掩盖未挂载，三门槛全绿但功能整体不生效）。规则提炼：**安全/开关类 capability 的回归必须包含一条走产品装配路径（NewService/构造函数链）的哨兵用例**，仅有 seam 直连测试不构成"已挂载"证据。
 - **观察项移交阶段 4**：denied 计数随 checkpoint/resume 重放非幂等（观察）、护栏开启面的真实 live 证据（§12-4 A 同口径 N/A）、规则词表首发需线上误拦观察期；矩阵残留复验点=HITL 事件面在真 checkpoint 载荷下的行为回归（阶段 4 spec 承接）。
 - **排期状态（§10.25 执行序 3 → 4' → 4）**：4'（B4 Guardrails）**已完成**；下一闸=阶段 4 模型驱动 HITL（含 interrupt 事件面），gate open，启动与否及范围由 human 决定。
+
+### 10.28 阶段 4（AI-HITL-V2-01-R1）出口记录 + 观察项处置（2027-01-02）
+
+- **出口**：SPEC-0045 已 Release（mall-ai main merge `289543a`，分支 HEAD `8b11c64`；Release record 完整、delta 全 settled、`.tmp` 证据按 AGENTS §7 于收口批清理）。模型驱动 HITL interrupt/checkpoint 落地（D4 五段位 B/A/A/A/A 全测试锚定）；确定性 review agent 退役且删除-迁移同 commit；外部契约零变化（C-A diff 恒空实证），C-B additive 发布 tag `contracts/ai/v1.3.0`（BINDING 登记 tag 快照与分支措辞的注释性差异，不回改）。SPEC-0006 v1.4.0 合入 `AI-HV-01..06` 并完成 AC-AIH-06/07 §7a 措辞 supersession。
+- **§10.27 移交观察项处置**：checkpoint/resume 重放计数非幂等——本单实测 **delta=0（denials 与 GD-IN 命中两族）确认无此问题**，观察关闭（open-work 阶段 4 节记录）；真 checkpoint 事件面复验义务由 `TestCheckpointResumeToolSurface`/`TestHitlV2AbortRetryInputSameShape`/收敛用例履行闭合；词表/denied 首周观察继续（0044 继承）。
+- **治理规则执行记录（正面样本）**：§10.27 提炼的"装配哨兵"规则在 SPEC-0045 中首次**在设计与审查两侧同时制度化执行**（plan 的单一装配路径构造约束 + NewService 路径哨兵用例 + 审查者确认其判别边界：哨兵证明"挂载存在"，"单挂"由结构唯一调用点保证——措辞失实在 CODE-REVIEW 中被点名并修正）。后续 change 沿用该口径。
+- **诚实登记**：T028 回写首批发出 commit 的 message 超前宣称了三个未随附文件（脚本锚点失配中断所致），下一 commit 以 CORRECTION 显式更正补交，未改写已推历史——留作仓会话回写批次的纪律样本。
+- **排期状态**：执行序 3 → 4' → 4 全部完成；下一闸=阶段 5（open-work/roadmap 对应项），gate open，启动与范围由 human 决定。B1/B2/B5/B6 等提案对账项按 §10.25 结论归各阶段承接。

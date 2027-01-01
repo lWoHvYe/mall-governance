@@ -91,3 +91,5 @@ human 最终决定权；WIP=1 一 change 一 outcome；各仓独立提交/合入
 阶段 3（`AI-SESSION-V2-01`，SPEC-0043）已完成并于 2027-01-01 Release（`AI-SESSION-V2-01-R1`）：mall-ai 单仓自治交付（服务端会话 scope 键迁移、Redis 状态悬崖）；出口记录与观察见 pilot-plan §10.26。B4 Guardrails（SPEC-0044 / `AI-GUARDRAILS-01`）已由 human 开闸，位于阶段 3 与阶段 4 之间，待启动。
 
 阶段 3.5（`AI-GUARDRAILS-01`，SPEC-0044）已完成并于 2027-01-01 Release（`AI-GUARDRAILS-01-R1`）：mall-ai 单仓自治，三类护栏经 v0.9 Handlers 挂载默认开启；还债两笔（迁移等价、checkpoint 工具继承面）定稿；**治理回写全程由该仓会话自携完成**（§10.26 教训项闭环，含本指针文件与 pilot §10.27 由执行会话提交），并沉淀一条治理级规则候选：安全/开关类 capability 的回归必须含产品装配路径哨兵用例。阶段 4（模型驱动 HITL）gate open，尚未启动。
+
+阶段 4（`AI-HITL-V2-01`，SPEC-0045）已完成并于 2027-01-02 Release（`AI-HITL-V2-01-R1`）：mall-ai 单仓自治；§10.27 装配哨兵规则首次双侧制度化执行（设计约束+产品装配路径测试+审查确认判别边界）；治理回写自携含一次"message 超前宣称"的 CORRECTION 纪律样本（pilot §10.28 诚实登记）。阶段 5 gate open，由 human 决定。

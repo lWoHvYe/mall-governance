@@ -33,4 +33,4 @@
 ## 与相邻仓的关系
 
 - `../gin-kratos-gorm`：业务主仓 + gateway/admin BFF；治理经验来源仓，`docs/HISTORICAL.md` 登记其迁出文件的指针。
-- `../mall-ai`（已建立）：ai 服务与 ai 域契约/canonical 的 owner 仓；阶段 1–3 已 Release（`AI-RUNTIME-V2-01-R1` / `AI-STREAM-V2-01-R1` / `AI-SESSION-V2-01-R1`；最新契约 `contracts/ai v1.2.0`）；阶段 3.5 B4 Guardrails 已 Release（SPEC-0044 / `AI-GUARDRAILS-01-R1`，2027-01-01，contracts 零改动）。下一闸=阶段 4 模型驱动 HITL，gate open，由 human 决定启动（状态见 mall-ai `specs/README.md`、Release record 与 pilot §10.26/§10.27）。
+- `../mall-ai`（已建立）：ai 服务与 ai 域契约/canonical 的 owner 仓；阶段 1–3 已 Release（`AI-RUNTIME-V2-01-R1` / `AI-STREAM-V2-01-R1` / `AI-SESSION-V2-01-R1`；最新契约 `contracts/ai v1.2.0`）；阶段 3.5 B4 Guardrails 已 Release（SPEC-0044 / `AI-GUARDRAILS-01-R1`，2027-01-01，contracts 零改动）；阶段 4 已 Release（SPEC-0045 / `AI-HITL-V2-01-R1`，2027-01-02，模型驱动 HITL，C-B additive tag `contracts/ai v1.3.0`，C-A 零改动）。下一闸=阶段 5，gate open，由 human 决定启动（状态见 mall-ai `specs/README.md`、Release record 与 pilot §10.26–§10.28）。
