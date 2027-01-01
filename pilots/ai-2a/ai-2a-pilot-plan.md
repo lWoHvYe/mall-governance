@@ -154,14 +154,17 @@
 | 治理载体与契约权威分离（L1.8 红线） | ✅ P-0 | 本仓结构无契约本体、无执行台账、矩阵仅指针；`scripts/check.sh` guard 随首个内容 change 就位 |
 | 工作区路由：沙箱收窄 vs 提示词纪律 | 🟡 观察中 | Orchestrator 会话按 §2 挂 `ai-2a` 多根；P-1 单仓任务亦在该多根会话执行（Runtime 无法另开单根会话），收窄靠提示词纪律：落点核对显示未越仓写、无“误写拦截”案例；此例说明 §2 路由的环境化需要 Runtime 会话根能力支持，否则为纪律保证 |
 | 契约包是 schema，随合入发布正式版本 | ✅ P-1（本地 tag；远程待推） | human 2027-01-01 授权后：gin `p1-api-module-split` fast-forward 合入 main，tag `api/v1.0.0` 指向 `aba23a2`（本地创建，未推 origin）；主模块 `require api v1.0.0` + 过渡 `replace => ./api`（远程可解析后移除） |
-| 契约草稿 Single-Writer | ✅ P0 步骤 1–2 | mall-ai 建仓（`5483d10`）；C-A 草稿在 feature 分支 `p0-ca-aiservice-draft`，仅 Orchestrator（lead）写入；当前 Q1-B1 草稿 `d708b7a4`，未合 main、非正式版本（旧 `2c6fcf0f` 已作废） |
+| 契约草稿 Single-Writer | ✅ P0 步骤 1–3 | mall-ai 建仓（`5483d10`）；C-A 草稿在 feature 分支 `p0-ca-aiservice-draft`，仅 Orchestrator（lead）写入；Q1-B1 草稿 `d708b7a4` 已按 human 授权正式化：合入 main `9718b4e` 并打 tag `contracts/ai/v1.0.0`（旧 `2c6fcf0f` INVALIDATED） |
 | Draft Snapshot SHA 登记与重绑 | ✅ P0 步骤 2（开发验证绑定 + 一次重绑） | 旧草稿 `2c6fcf0f` 曾由 gin 分支 `f2e6687`+`610c7a7` 绑定，因 Q1 语义变更按 L1.4 **INVALIDATED**；gin 分支 `725718f` 重绑到 Q1-B1 草稿 `d708b7a4`（go.mod 本地 replace）；仅开发分支，未进 main，未当正式版本 |
 | 子 Agent 发现契约缺口停下上报 / 设计缺陷首轮回上游 | ✅ 已闭环（Q1–Q3 裁决） | 类型归属清单发现真实共享类型是 `ResumeCampaignDraftRequest` 内嵌业务 `Campaign`/`PromotionRule` + 通用 `Empty`（非方案举例的 CartDraftReply）；停止语义定稿并上报 DRI，human 2027-01-01 裁决 Q1=**B1**（AI 域 typed 草案消息 `AICampaignDraft`/`AIPromotionRuleDraft`，移除业务 proto 依赖）、Q2=`mall.ai.v1`、Q3=本地 `Empty`；见 §10.8 |
-| 消费方按草稿 SHA 联调（开发验证） | 🟡 部分：契约层联调通过，真实服务端未迁 | gin `p0-ca-draft-integration` @ `725718f`（重绑 B1）：build/vet/test/test-race/arch/proto-guard 全绿；admin 增加 pb→AI 域草案载荷映射与字段级断言；真实 gRPC seam（gateway Chat 新路径 + admin StartCampaignDraft）通过（提供方为测试 server，非真实 AI 服务）；真实 AI 服务仍在旧契约，按 P0 步骤 4 迁移 |
+| 消费方按草稿 SHA 联调（开发验证） | ✅ P0 步骤 2–4 | dev 阶段：gin `725718f` 重绑 B1 草稿 `d708b7a4`，测试全绿（含在进程测试 server gRPC seam）；步骤 4 后真实服务已迁 mall-ai（`c3d5df9`），并以真实进程复测 gateway/admin HTTP → 真实 mall-ai gRPC → 真实 Redis Stack：preferences PUT/GET/DELETE、feedback summary 全部通过（临时 scratch 测试，不提交；证据见 `.tmp/review/AI-2A-P0/CROSSPROCESS-E2E.md`）。仍非全业务栈 live/生产验证 |
 | 契约草稿分支直接长成正式契约 PR（无搬家） | ✅ P0 步骤 3 | mall-ai feature 分支 `p0-ca-aiservice-draft` 直接合入 main（无新分支/无草稿副本搬迁）；因 main 已含 L2 基线（`ce00493`），以 `--no-ff` merge commit `9718b4e` 独立合入 |
 | 契约包随合入发布正式版本 | ✅ P0 步骤 3（本地 tag） | 合入同一窗口打 annotated tag `contracts/ai/v1.0.0` @ `9718b4e`（本地；远程待推）；独立审查 `APPROVE WITH COMMENTS` 无 blocker；Q1-B1 语义变更已由 human DRI 裁决并经字段映射/校验语义核对 |
-| 消费方锁正式版重测后独立合 main | ⏳ 待 P0 步骤 4 授权 | 当前 gin dev 分支仅绑定草稿 `d708b7a4`（`725718f`）；尚未切 `contracts/ai/v1.0.0`、未重测、未合 gin main（human 选择步骤 4 先审后批）；真实 AI 服务待迁 mall-ai |
-| 其余验证点（草稿分支长成正式 PR后其余、正式版本发布、演进分级、3 轮收敛、规则锁定分发、独立上线等） | 部分完成/未到达 | 见 §10.9；未发生项在出口总结记 N/A + 说明 |
+| 消费方锁正式版重测后独立合 main | ✅ P0 步骤 4（本地） | human 2027-01-01 批准步骤 4 全段：gin `c95644b` 切 `contracts/ai/v1.0.0`、去 mall-ai replace，build/vet/test/test-race/arch/proto-guard 通过后 fast-forward 合 main；AI 代码/eval 已从 gin 移除（`2bbcbed`），真实服务迁 mall-ai（main `c3d5df9`，独立审查 APPROVE WITH COMMENTS 无 blocker），真实跨进程 seam 通过。远程推送/干净环境构建见 §10.10 限制 |
+| D4 基线独立评审 | ✅ P0 附带项（human 批准） | gin 独立分支 `p0-d4-baseline-remove-ai`：feature `c27e853` 从 `mall.proto` 移除旧 `AIService`/AI 消息并重生成 `api/gen`；baseline `f2fd783` 单独提交（1026→978 条，`make proto-guard` OK）；未夹带在功能提交；human 以基线 Owner 身份 2027-01-01 通过 ask-question 批准合入 main（`f2fd783`） |
+| 各仓独立上线 | N/A（非生产试点 §1） | 未部署/UAT/生产；仅本地 dev 验证；部署清单留 gin，AI 源码/build 在 mall-ai（见 §10.10 限制） |
+| 规则可锁定版本与分发（L1.8） | ⏳ 未做（P1+） | 当前上游治理文件按路径引用；可锁定规则包/标签分发未实施，列 P1+ follow-up |
+| 其余验证点（草稿分支长成正式 PR 后其余、正式版本发布、演进分级、3 轮收敛、独立上线等） | 部分完成/未到达 | 见 §10.8/§10.9/§10.10；未发生项在 P1+ 或出口总结记 N/A + 说明 |
 
 ### 10.3 P-1 执行记录（2027-01-01）
 
@@ -226,3 +229,32 @@ human 通过 ask-question 答复（D-7 范围外本轮新增裁决，均记录�
 - **正式合并与发布**：`contracts/ai` 最终内容 = 6 文件（`README.md`、`api/proto/mall/ai/v1/ai.proto`、2 个生成 Go、`go.mod`、`go.sum`）；`TYPE-INVENTORY.md` 已按内容边界移除（历史在 git）。`p0-ca-aiservice-draft` 直接合入 main，merge commit `9718b4e`（`--no-ff`；保留 main 已有 L2 基线 `ce00493`）；同窗口打本地 annotated tag `contracts/ai/v1.0.0` @ `9718b4e`。
 - **未做/边界**：未推远程（D-7b 本地先行）；未切 gin 消费方 main、未迁移 AI 服务代码/测试——均属步骤 4，待 human 另行批准；真实服务仍未实现 v1.0.0 契约（契约发布≠服务具备能力，L1.5），不得声称端到端完成。C-A 契约版本 v1.0.0；Mall-ai contract package只代表 schema。
 - **下一步**：向 human 报告并请求 P0 步骤 4 授权（gin 切正式版/锁依赖/重测后合 main；mall-ai 行为等价迁移 AI 服务与测试并适配 Q1-B1；此步骤含迁移/跨仓状态机高风险，需独立审查与真实联调证据）。
+
+### 10.10 P0 步骤 4 执行记录、独立审查与 D4 批准（2027-01-01）
+
+**授权**：human 通过 ask-question 批准“P0 步骤 4 全段”（gin 切正式版合 main + mall-ai 迁入 AI 服务/测试/eval/canonical 并适配 B1），随后又明确批准 mall-ai 迁移分支合入 main，并以 **基线 Owner** 身份批准 D4 分支合入 gin main。
+
+**交付提交**
+- gin main（HEAD `f2fd783`，本地 ahead origin，未推送）：`c95644b` 消费方锁定 `contracts/ai v1.0.0`、移除 mall-ai replace；`0a1d3c5` 规格迁出+指针行；`2bbcbed` gin 移除 AI 服务/eval/mesh 脚本与依赖；`55570c0` compose AI build context→`../../../mall-ai`；`1eb34cf` 修复迁出后断链；`4d35610` k8s images/import 纳入 ai、run-service 接受 ai；`c27e853` D4 feature：`mall.proto` 移除旧 `service AIService` 与 25 个 AI-only 消息（保留 `Empty`/`Campaign`/`PromotionRule`）并重生成 `api/gen`；`f2fd783` D4 baseline：`mall.proto.baseline.json` 独立提交，1026→978 条。
+- mall-ai main（HEAD `c3d5df9`，本地）：`ee366cc` 迁入 `internal/services/ai`、`cmd/ai`+3 eval、platform 依赖子集、eval YAML、Makefile/dev-env/tmp-check、go.mod 切正式依赖（gin api/contracts-ai 均 v1.0.0、无 replace）并适配 B1 HITL；`f4f545d` 迁入 SPEC-0006..0011/0032/0038、specs/README、ADR 索引回链/指针、docs 指针；`fc0e7d8` 配置面/Redis 键所有权文档 + check-ai-mesh 脚本；`69399ab` Dockerfile+image 目标；`c3d5df9` 文档状态/ADR 指针目录整理（`docs/adr/gin/` 保留 gin 编号，本仓 ADR 从 0001 独立编号）。
+- 契约 tag 仍为 `contracts/ai/v1.0.0` @ `9718b4e`；gin api tag `api/v1.0.0` @ `aba23a2`（tag 内容未改）。
+
+**独立审查**（reviewer-migration，只读子上下文）：**APPROVE WITH COMMENTS**；无代码/哈希/依赖/规格迁移 blocker。核验：
+- 67/67 gin AI 文件已迁入 mall-ai（56 service 文件 + 4 cmd + 4 eval YAML + mesh script）；归一化 import 后 64 个字节一致，仅 3 个预期差异（HITL `requestDraftHash` 签名、HITL 测试 fixture 类型、mesh 脚本 proto 路径）。30 个 platform 拷贝文件仅 import 顺序差异；eval YAML 字节一致；gin 无 AI 源码残留。
+- B1 映射/hash 语义无漂移：`aiv1.AICampaignDraft`/`AIPromotionRuleDraft` 10/16 字段经 getter 进入原内部结构；admin 映射全部字段；`hashDraftBinding` 未变。
+- 规格：24 个迁出 spec 文件与 gin 源字节一致；gin 留存 3 行指针；mall-ai links 0 broken；reviewer 指出的 gin 新增断链已由 `1eb34cf` 修复。
+- 测试（reviewer + lead）：mall-ai `make verify` OK；真实 Redis Stack `TEST_REDIS_ADDR=127.0.0.1:16379 go test ./internal/services/ai`：**96 PASS / 0 SKIP**（HITL Redis 状态机、turn/action、preferences、RAG follower/lease/search、usage）；`go test -race`、`make build` 通过；gin `make verify`（fmt-check/vet/test/test-race/build/arch/dtm-contract/migrations-check/proto-guard/api-check/tmp-check）在 `f2fd783` 通过。
+- **真实跨进程 seam（补充证据）**：构建 mall-ai `cmd/ai` 二进制（`AI_PROVIDER=mock`、真实 Redis Stack 16379、gRPC 19011），用 gin 真实网关/admin HTTP handler（临时 scratch 测试，不提交）验证：gateway preferences PUT→GET→DELETE→GET（经真实 aiv1 gRPC 到 mall-ai 进程读写 Redis）全部 200；admin `/ai/feedback/summary` 200 返回 7 日桶。证据：`.tmp/review/AI-2A-P0/CROSSPROCESS-E2E.md`。覆盖级别：真实跨进程契约 seam；**非全业务栈 live/E2E**（未起 catalog/order/promotion 等下游，mock provider，非生产）。
+- 审查指出的非 blocker 已修：gin 断链、mall-ai stale README/AGENTS/contracts README、ADR 编号冲突（改为 docs/adr/gin/ 回链 + 本仓 0001 起）、k8s image build/import 与 run-service ai。
+- **D4 审批留痕**：human 2027-01-01 ask-question 选择“作为基线 Owner 批准合入”；feature 与 baseline 为独立提交（`c27e853` / `f2fd783`），未夹带；`make proto-guard` OK（978 条）。旧 `mall.v1.AIService` 从 gin api 模块 main 树移除；历史 tag `api/v1.0.0` 保持不变。
+
+**P0 第一圈闭环结论（本地/非生产）**
+- P-0（中心治理仓）、P-1（api/ 独立 module + 本地 tag `api/v1.0.0`）、P0（mall-ai 建仓、C-A 草稿→Draft 联调→INVALIDATED 重绑→正式 v1.0.0、gin 锁版重测合 main、AI 服务/测试/eval/canonical 行为等价搬迁、D4 基线独立提交）在本地工作区完成；双目标仅完成载体/机制闭环，**AI Runtime v2 行为重构（阶段 1–6 / SPEC-0040+）尚未开始**。
+
+**明确限制/未覆盖（不得声称已满足）**
+1. **本地先行**：mall-ai 无远程；gin main ahead origin（未推送）；`api/v1.0.0` 与 `contracts/ai/v1.0.0` 为本机 tag；新鲜 clone/CI/Docker 目前无法解析依赖；gin 依赖解析依赖预置 `.tmp/modcache`/本地 file proxy。远程推送顺序：先推 mall-ai 与 `contracts/ai/v1.0.0`、再推 gin（含 api tag）；随后移除 gin `replace api => ./api` 并在干净环境重验。
+2. **D4 后 gin api module 版本**：tag `api/v1.0.0` 仍含旧 AIService，而 main 已移除（对旧 AIService 消费者是 breaking）。是否发新 tag / 版本号（含是否调整 gin 对 api module 的 require）由 Release Owner 在推送前决定；本轮未自定。
+3. **镜像/k8s 未实测**：mall-ai Dockerfile 新增、gin compose build context 与 Makefile k8s-images/import 已适配，但未实际执行 Docker build/k8s import；需远程可达后验证。
+4. **全业务栈/真实模型未验证**：未启动 MySQL/catalog/order/promotion 等完整栈；真实跨进程只覆盖 preferences/feedback summary；真实模型 eval/UAT 未跑（mock 模式）；生产放量类门禁按 §1 N/A。
+5. **流程限制**：步骤 4 属迁移/状态机高风险，独立**实施后**代码/测试审查已完成；未单独记录实施前独立预审（human 以步骤 4 全段授权直接推进；按 L2 属应留意的过程缺口，如需补齐可另做 pre-review，但不改变本次已执行测试事实）。
+6. **后续**：SPEC-0039 supersede 仍挂 §12-2；`ai-runtime` canonical/SPEC-0040+ 未起；规则可锁定分发、远程推送后 CI/镜像验证、k8s/UAT 验证待后续；本文件 §6 出口总结最终一页待 P1+ 或试点收尾时补齐（未发生项按 N/A 记录）。

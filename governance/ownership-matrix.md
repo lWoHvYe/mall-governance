@@ -17,9 +17,9 @@
 
 | ID | 契约域 | 机器接口权威（owner 仓） | 行为权威（canonical） | 消费方 | 状态 |
 |---|---|---|---|---|---|
-| C-A | AIService gRPC（实测 16 RPC，Chat server-stream） | mall-ai `contracts/ai/api/proto/mall/ai/v1/ai.proto`（v1.0.0 @ main `9718b4e`，本地 tag `contracts/ai/v1.0.0`；Q1-B1 `AICampaignDraft`/`AIPromotionRuleDraft`、Q2 `mall.ai.v1`、Q3 本地 Empty；无业务 proto 依赖；历史草稿 `2c6fcf0f` INVALIDATED） | mall-ai `specs/`（待迁） | gin-kratos-gorm gateway/admin（dev 分支 `p0-ca-draft-integration` @ `725718f` 仍绑草稿 `d708b7a4`，待步骤 4 切正式版） | **正式契约 v1.0.0 已随合入发布（本地 tag）**；消费方锁正式版重测与真实 AI 服务迁移待步骤 4 human 授权 |
+| C-A | AIService gRPC（实测 16 RPC，Chat server-stream） | mall-ai `contracts/ai/api/proto/mall/ai/v1/ai.proto`（v1.0.0 @ mall-ai main `c3d5df9` / contract tag `contracts/ai/v1.0.0` @ `9718b4e`；Q1-B1 AI 域草案消息；无业务 proto 依赖） | mall-ai `specs/`（SPEC-0006..0011、0032、0038 已迁入；canonical inventory 在 mall-ai specs/README） | gin-kratos-gorm gateway/admin（gin main `f2fd783`，require `contracts/ai v1.0.0`，无 replace） | **P0 第一圈闭环完成（本地/非生产）**：契约 v1.0.0 发布、gin 消费方锁版重测合 main、AI 服务/测试/eval/canonical 已迁 mall-ai（main `c3d5df9`）；D4 基线已 human 批准移除旧 AIService（`f2fd783`）。远程推送/tag 与镜像构建未做（§10.10） |
 | C-B | SSE 事件契约 v2 / 中性契约词汇表 | mall-ai `contracts/ai/` | mall-ai `specs/`（提案 D1/D2） | gin-kratos-gorm BFF + frontend | planned（v2 阶段 2，首个增量契约谈判） |
-| C-C | 业务 gRPC（catalog/order/cart/aftersales/promotion/inventory 聚合读口） | gin-kratos-gorm `api/`（独立 Go module `github.com/lWoHvYe/gin-kratos-gorm/api`；`p1-api-module-split` 已合入 main，本地 tag `api/v1.0.0` @ `aba23a2`；远程推送待做） | gin-kratos-gorm `specs/` | mall-ai | **P-1 已合入并打本地 tag**（行为等价，记录见试点方案 §10.2/§10.3/§10.8） |
+| C-C | 业务 gRPC（catalog/order/cart/aftersales/promotion/inventory 聚合读口） | gin-kratos-gorm `api/`（独立 Go module `github.com/lWoHvYe/gin-kratos-gorm/api`；本地 tag `api/v1.0.0` @ `aba23a2`；D4 后 main `f2fd783` 移除旧 AIService 内容；远程推送/下一版本 tag 待 Release Owner 决定） | gin-kratos-gorm `specs/`（AIService 已不属于 C-C；旧 AI 域 canonical 已迁 mall-ai） | mall-ai（go.mod 锁 gin api v1.0.0） | **P-1 已合入打本地 tag；D4 cutout 已合入 gin main**；远程 tag/推送与版本号待发布决定 |
 | C-D | NATS 事件 `shop.catalog.product.changed.v1` | gin-kratos-gorm `internal/platform/events`（事件权威不迁） | gin-kratos-gorm | mall-ai 侧 consumer（订阅方迁） | active |
 
 ## 兼容基线（D4）
