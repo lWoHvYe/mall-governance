@@ -190,3 +190,11 @@
 - **改动面**：17 文件。gateway（clients/ai_handlers/cart_draft/preferences）、admin（router/ai_handlers/ai_hitl/ai_ops/ai_quality/ai_rag）、platform/bff（AIEventStream）及其测试，从 gin `mallv1.AIService` 客户端/类型切到 `mall.ai.v1`（aiv1）草稿契约；业务 C-C 类型（Campaign/PromotionRule 等）仍来自 gin api；`AIChatEvent` SSE 字段未动。`internal/services/ai` 与 `cmd/ai` 仍用旧契约（步骤 4 才迁移）。
 - **验证（契约层联调，证据级别=测试 server seam）**：`go build ./...`、`go vet ./...`、`go test ./...`、`make test-race`、`make arch fmt-check proto-guard` 均通过；新增 `TestAIChatGatewayToDraftContractGRPCSeam` 用真实 gRPC server 实现 `mall.ai.v1.AIServiceServer.Chat`，验证 gateway SSE 经新完整方法路径 `/mall.ai.v1.AIService/Chat` 端到端可用；既有 admin `TestStartCampaignDraftAdminToGRPCActualSeam` 也跑在新路径。**未做**：真实 AI 服务（旧实现）与新契约的跨进程联调（服务提供方尚未迁移，步骤 4 后补真实联调证据）；未部署、未生产验证。
 - **待人类关口**：P-1 合入 + `api/v1.0.0` tag；DRI 对 Q1–Q3 裁决；步骤 2 草稿联调稳定判断与是否进入步骤 3 正式契约 PR。草稿期间若 mall-ai 草稿 SHA 更新，须按 L1.4 SUPERSEDED-COMPATIBLE / INVALIDATED 分级并在本仓分支重绑。
+
+### 10.7 mall-ai L2 起步基线草案（2027-01-01，待人类批准）
+
+- 按 §5“mall-ai 的 L2 起步模板 = 本仓 Constitution v9 / AGENTS v7.2 / spec-guide 按权威稿附录 D 移植，不做逐字复制，按其自身技术栈裁剪”，在 mall-ai 分支 `p0-l2-baseline-draft` commit `c640693` 起草：
+  - `.specify/memory/constitution.md` v0.1.0（Proposed）：按 AI 服务/`contracts/ai` 权责裁剪；保留人类批准/高风险独立审查/AC 规则/原生 SDD，新增本仓适配不变量（AI 故障隔离、draft→confirm 写边界、身份/检索内容为数据、C-C 锁定正式版本消费、Redis 键所有权与迁移悬崖、契约版本不可覆盖、Eino/eval 证据）。
+  - `AGENTS.md` v0.1.0（Proposed）：角色（Contract DRI/Orchestrator 单写草稿）、SDD 入口、审查/AC/Release 边界、高风险两次独立审查、契约草稿→绑定→正式 tag 工作流、`.tmp` 卫生约定。
+  - `docs/guides/spec-guide.md`：按 mall-ai 场景裁剪的原生 SDD 操作指南（domain-canonical + change packet 模型、AC/Tasks/Review 责任、契约/证据边界）。
+- **状态**：全部文件显式标注 Proposed，**human 批准前不是生效规则**；Spec Kit 技能/脚本安装随服务代码迁入补齐（指南中已注明）。不属于 P0 契约语义裁决范围，不改变 Q1–Q3 待裁状态。
