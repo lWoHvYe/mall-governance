@@ -258,3 +258,13 @@ human 通过 ask-question 答复（D-7 范围外本轮新增裁决，均记录�
 4. **全业务栈/真实模型未验证**：未启动 MySQL/catalog/order/promotion 等完整栈；真实跨进程只覆盖 preferences/feedback summary；真实模型 eval/UAT 未跑（mock 模式）；生产放量类门禁按 §1 N/A。
 5. **流程限制**：步骤 4 属迁移/状态机高风险，独立**实施后**代码/测试审查已完成；未单独记录实施前独立预审（human 以步骤 4 全段授权直接推进；按 L2 属应留意的过程缺口，如需补齐可另做 pre-review，但不改变本次已执行测试事实）。
 6. **后续**：SPEC-0039 supersede 仍挂 §12-2；`ai-runtime` canonical/SPEC-0040+ 未起；规则可锁定分发、远程推送后 CI/镜像验证、k8s/UAT 验证待后续；本文件 §6 出口总结最终一页待 P1+ 或试点收尾时补齐（未发生项按 N/A 记录）。
+
+### 10.11 D4 后 gin api module 版本决策与执行（2027-01-01，human Release Owner）
+
+- **决策**：human 通过 ask-question 选择 **按 semver 发 `api/v2.0.0`（module path 加 `/v2`）**；接受 module path/导入更新及 gin/mall-ai 同步切换，不移动已发布的 `api/v1.0.0` tag。
+- **执行**：
+  - gin 分支 `d4-api-v2` 合入 main：`08cc99d` 将 `api/go.mod` module path 改为 `github.com/lWoHvYe/gin-kratos-gorm/api/v2`、3 个 proto 的 `go_package` 改为 `/api/v2/gen/...`、重生成 `api/gen`、gin 全量 Go import 与 `go.mod` 切到 `api/v2 v2.0.0`；`8465348` 移除 `replace .../api/v2 => ./api`，`go.mod/go.sum` 锁远端正式模块。
+  - 按 Go 嵌套 module 规则（module 目录 `api/`、pathMajor `/v2`）打 annotated tag `api/v2.0.0` @ `08cc99d` 并推送；`api/v1.0.0` 保持不可变。
+  - mall-ai 分支 `d4-api-v2` → main `b16edc3`：业务 C-C 导入切 `.../api/v2/gen/mall/v1`，`go.mod/go.sum` 锁 `gin api/v2 v2.0.0`（无 replace）；文档同步远程推送状态。
+  - 远端解析验证：`go mod download github.com/lWoHvYe/gin-kratos-gorm/api/v2@v2.0.0` 成功（proxy）；gin 在无 replace 状态下 build/vet/test/test-race/arch/fmt-check/proto-guard/api-check 通过；mall-ai `make verify` 通过（本地 cache）。
+- **未覆盖**：未在全新干净 clone/CI/Docker 环境重跑（本机 cache 与网络条件）；镜像构建仍未实测；其余 P0/阶段后续不变。
