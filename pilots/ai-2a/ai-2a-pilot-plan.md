@@ -153,11 +153,11 @@
 |---|---|---|
 | 治理载体与契约权威分离（L1.8 红线） | ✅ P-0 | 本仓结构无契约本体、无执行台账、矩阵仅指针；`scripts/check.sh` guard 随首个内容 change 就位 |
 | 工作区路由：沙箱收窄 vs 提示词纪律 | 🟡 观察中 | Orchestrator 会话按 §2 挂 `ai-2a` 多根；P-1 单仓任务亦在该多根会话执行（Runtime 无法另开单根会话），收窄靠提示词纪律：落点核对显示未越仓写、无“误写拦截”案例；此例说明 §2 路由的环境化需要 Runtime 会话根能力支持，否则为纪律保证 |
-| 契约包是 schema，随合入发布正式版本（C-C 侧前置） | 🟡 P-1 落地待合入 | gin-kratos-gorm branch `p1-api-module-split` commit `aba23a2`；tag `api/v1.0.0` 由人类合入时打；主模块 replace `./api` 为过渡，发布后移除 |
-| 契约草稿 Single-Writer | ✅ P0 步骤 1 | mall-ai 建仓（`5483d10`）；C-A 草稿在 feature 分支 `p0-ca-aiservice-draft` commit `2c6fcf0f`，仅 Orchestrator（lead）写入，未合 main、非正式版本 |
-| Draft Snapshot SHA 登记 | ✅ P0 步骤 2（开发验证绑定） | 草稿 SHA `2c6fcf0f`（mall-ai `p0-ca-aiservice-draft`）；gin 仓联调分支 `p0-ca-draft-integration` commits `f2e6687` + `610c7a7` 在 go.mod 以本地 replace 绑定该草稿；仅开发分支，未进 main，未当正式版本。后续草稿 SHA 更新须按 L1.4 重绑/分级 |
-| 子 Agent 发现契约缺口停下上报 / 设计缺陷首轮回上游 | 🟡 已发生待 DRI 裁决 | 类型归属清单（`contracts/ai/TYPE-INVENTORY.md`）发现真实共享类型不是方案 §8 猜的 `CartDraftReply`，而是 `ResumeCampaignDraftRequest` 内嵌业务 `Campaign`/`PromotionRule` + 通用 `Empty`；已停止语义定稿，Q1–Q3 上报 human/Contract DRI（见 §10.4） |
-| 消费方按草稿 SHA 联调（开发验证） | 🟡 部分：契约层联调通过，真实服务端未迁 | gin `p0-ca-draft-integration`：build/vet/test/test-race/arch 全绿；gateway→gRPC Chat 新路径 `/mall.ai.v1.AIService/Chat` 与 admin→gRPC StartCampaignDraft 真实 gRPC seam 测试通过（提供方为测试 server，非真实 AI 服务）；真实 AI 服务仍在旧契约，按 P0 步骤 4 迁移，故非生产/非端到端服务联调 |
+| 契约包是 schema，随合入发布正式版本 | ✅ P-1（本地 tag；远程待推） | human 2027-01-01 授权后：gin `p1-api-module-split` fast-forward 合入 main，tag `api/v1.0.0` 指向 `aba23a2`（本地创建，未推 origin）；主模块 `require api v1.0.0` + 过渡 `replace => ./api`（远程可解析后移除） |
+| 契约草稿 Single-Writer | ✅ P0 步骤 1–2 | mall-ai 建仓（`5483d10`）；C-A 草稿在 feature 分支 `p0-ca-aiservice-draft`，仅 Orchestrator（lead）写入；当前 Q1-B1 草稿 `d708b7a4`，未合 main、非正式版本（旧 `2c6fcf0f` 已作废） |
+| Draft Snapshot SHA 登记与重绑 | ✅ P0 步骤 2（开发验证绑定 + 一次重绑） | 旧草稿 `2c6fcf0f` 曾由 gin 分支 `f2e6687`+`610c7a7` 绑定，因 Q1 语义变更按 L1.4 **INVALIDATED**；gin 分支 `725718f` 重绑到 Q1-B1 草稿 `d708b7a4`（go.mod 本地 replace）；仅开发分支，未进 main，未当正式版本 |
+| 子 Agent 发现契约缺口停下上报 / 设计缺陷首轮回上游 | ✅ 已闭环（Q1–Q3 裁决） | 类型归属清单发现真实共享类型是 `ResumeCampaignDraftRequest` 内嵌业务 `Campaign`/`PromotionRule` + 通用 `Empty`（非方案举例的 CartDraftReply）；停止语义定稿并上报 DRI，human 2027-01-01 裁决 Q1=**B1**（AI 域 typed 草案消息 `AICampaignDraft`/`AIPromotionRuleDraft`，移除业务 proto 依赖）、Q2=`mall.ai.v1`、Q3=本地 `Empty`；见 §10.8 |
+| 消费方按草稿 SHA 联调（开发验证） | 🟡 部分：契约层联调通过，真实服务端未迁 | gin `p0-ca-draft-integration` @ `725718f`（重绑 B1）：build/vet/test/test-race/arch/proto-guard 全绿；admin 增加 pb→AI 域草案载荷映射与字段级断言；真实 gRPC seam（gateway Chat 新路径 + admin StartCampaignDraft）通过（提供方为测试 server，非真实 AI 服务）；真实 AI 服务仍在旧契约，按 P0 步骤 4 迁移 |
 | 其余验证点（草稿分支长成正式 PR、正式版本发布、消费方锁版本重测、演进分级、3 轮收敛、规则锁定分发、独立上线等） | 未到达 | P0 后续 / 阶段 2 执行时追加；未发生项在出口总结记 N/A + 说明 |
 
 ### 10.3 P-1 执行记录（2027-01-01）
@@ -198,3 +198,20 @@
   - `AGENTS.md` v0.1.0（Proposed）：角色（Contract DRI/Orchestrator 单写草稿）、SDD 入口、审查/AC/Release 边界、高风险两次独立审查、契约草稿→绑定→正式 tag 工作流、`.tmp` 卫生约定。
   - `docs/guides/spec-guide.md`：按 mall-ai 场景裁剪的原生 SDD 操作指南（domain-canonical + change packet 模型、AC/Tasks/Review 责任、契约/证据边界）。
 - **状态**：全部文件显式标注 Proposed，**human 批准前不是生效规则**；Spec Kit 技能/脚本安装随服务代码迁入补齐（指南中已注明）。不属于 P0 契约语义裁决范围，不改变 Q1–Q3 待裁状态。
+
+### 10.8 human 裁决与执行记录（2027-01-01，会话 ask-question 答复）
+
+human 通过 ask-question 答复（D-7 范围外本轮新增裁决，均记录于此）：
+
+| 事项 | 裁决 | 执行结果 |
+|---|---|---|
+| P-1 合入与 tag | 授权 lead 合入 main 并打本地 tag | gin `p1-api-module-split` fast-forward 合入 main；annotated tag `api/v1.0.0` 指向 `aba23a2`（本地；未推远程，D-7b 本地先行） |
+| Q1 共享业务类型 | **B（重设计为 AI 域载荷）**，细化为 **B1** | mall-ai 草稿 `d708b7a4`：定义 `AICampaignDraft`(10 字段)/`AIPromotionRuleDraft`(16 字段)，`ResumeCampaignDraftRequest` 字段 5/6 改为两 AI 域消息；移除 `import mall/v1/mall.proto`；C-A 对 gin api 模块依赖 = 0；旧草稿 `2c6fcf0f` INVALIDATED |
+| Q2 proto 包名 | 确认 `mall.ai.v1` | 保持；gRPC 路径 `/mall.ai.v1.AIService/*` |
+| Q3 `Empty` | 确认本地重声明 | 保持 `mall.ai.v1.Empty` |
+| mall-ai L2 基线 | 批准为正式 v0.1.0 | mall-ai branch `p0-l2-baseline-draft` `c640693` 的 Constitution/AGENTS/spec-guide 去 Proposed，提交 `ce00493` 合入 mall-ai main；生效版本 v0.1.0（记录见 §10.7） |
+
+**Q1-B1 草稿变更证据**（2027-01-01）：
+- mall-ai `p0-ca-aiservice-draft` commit `d708b7a4ec9f76fd35aca66183f4de1500fff91d`：重生成 Go（protoc 36.2 / 同 CI 插件版本）；contracts/ai 独立 `go.mod` 仅 require grpc/protobuf（无 gin api）；`go build ./...`/`go vet ./...`/`go mod verify` 通过。
+- gin `p0-ca-draft-integration` commit `725718f`：重绑草稿 `d708b7a4`；admin `ai_hitl.go` 将 confirm 请求中的业务 `pb.Campaign`/`pb.PromotionRule` 映射为 AI 域 `AICampaignDraft`/`AIPromotionRuleDraft` 发送 Check/Resume（业务保存仍用 C-C 类型）；新增字段级映射测试；`go build/vet/test ./...`、`make test-race`、`make arch fmt-check proto-guard` 通过。证据级别仍为契约层/测试 server seam，真实 AI 服务未迁移。
+- 影响：Q1-B1 属契约语义变更（超出 P0 行为等价范围），按流程已由 Contract DRI 明确裁决；草稿/联调可继续，但正式契约 PR 合入、`contracts/ai/v1.0.0` 发布、服务代码迁移（含 AI 服务适配 B1 + 重测）仍需正式评审与 human 批准。
