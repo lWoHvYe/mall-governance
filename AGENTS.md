@@ -1,6 +1,6 @@
 # mall-governance AGENTS
 
-> 作用域：`mall-governance/` 治理仓。工作区级跨仓协作规则的**权威版本在本仓 `governance/ai-2a-workspace-collaboration.md`（pilot）**；根目录 `../AGENTS.md` 是入口摘要。本文件是治理仓内更具体的规则，冲突时以仓内规则为准。
+> 作用域：`mall-governance/` 治理仓。工作区级跨仓协作规则的**权威版本在本仓 `governance/ai-2a-workspace-collaboration.md`（现行 live；ADR-0002 待验证基线的规则正文）**；根目录 `../AGENTS.md` 是入口摘要。本文件是治理仓内更具体的规则，冲突时以仓内规则为准。
 > 先读：`README.md`、`governance/ai-2a-workspace-collaboration.md`（当前 live 协作规则）。按任务需要读取：`governance/ownership-matrix.md`（涉及跨域归属时）、`governance/polyrepo-governance-design-overview.md`（设计/架构裁决或未来项目方案时）、`adr/README.md`（涉及相关决策时）；`pilots/ai-2a/ai-2a-pilot-plan.md` 只按需查相关 §10 章节，不要求每次通读全文。
 
 ## 1. 本仓能写什么
