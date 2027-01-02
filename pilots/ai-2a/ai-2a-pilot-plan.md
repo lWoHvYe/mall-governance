@@ -618,3 +618,12 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 - **路由判定（root）**：单仓任务——RAG 管线迁移全在 mall-ai AI runtime 域；SearchKnowledge/`ai:rag:*` 键面契约无消费方必须跟进；提案 §8 行 4 的"行为变更 vs 纯实现替换"由 SPEC-0048 spec 判定。**非 L-A，不开 root 控制面**；开闸执行=新 mall-ai 工作区会话（与 5/5b 同型）。
 - **前置核对（§10.25 新流程首次执行，root 已跑）**：OBS-W1 已闭（§10.41）✅；eval 基线含 rag hit@5 5/5 冻结值（eval-freeze.md，阶段 6 出口判据"`make ai-rag-eval` 不劣化于冻结基线"直接引用）✅；SPEC-0008 §9 gap #1–#4 expiry=本阶段 ✅（继承判定归 0048 clarify）；无契约版本待绑（v1.4.0 已两轮消化）✅；§14.3 无"随阶段 6"插入项（B9 多模态列观察池）✅。
 - **给开闸会话的要点**：起点 origin/main；风险分级=中（提案 §6 行 6），门仍全开（PRE-REVIEW/CODE-REVIEW 无豁免——试点惯例：风险分级不降审查级）；embedder 契约面（AC-RAG-01）若动即 L-A 苗头，先停手判级；lazyRAG/swap/健康检查的既有缺口（0008 §9#2）纳入本单是 §12-6 的顺延兑现；D8 决策仍按 §10.40 压后。
+
+### 10.43 阶段 6 出口记录：AI-RAG-PIPELINE-01-R1（2027-01-02，mall-ai 会话）
+
+- **结果**：SPEC-0048 合入 mall-ai main（`5c49a70`）。RAG 检索管线迁移至 eino 核心抽象——引擎落 `internal/ai/runtime/rag_pipeline.go`（Retriever/Embedding 真实现，AI-1 边界内；services 注入闭包），版本化 alias/pointer/consumer/reconcile 保留自研（提案 C8/D6 拆分线兑现）；Q1=B 行为变更经构成治理表收口（Δ4 回退观测、Δ5 输入列规范化**实施**；Δ2/Δ3 读码取证**否决**；Δ1 无据不改——治理表上线即拦下两笔想当然改动）。
+- **出口门（§10.42 冻结判据）**：官方三轮 frozen hit@5 **5/5×3**（=eval-freeze 基线水平，≥80% 阈）+ 回归语料 **21/22×3**（=T009b 旧实现 live 基线，唯一 miss c-delivery-sla 既有）；复证轮 r8 持平；chat 面 80.0%（失败例=0047 登记双侧漂移族，名级锚入 spec Release record）。**SPEC-0008 §9 #1–#4 全闭**（reconcile/swap+健康/回收/故障注入测试族入库常跑），0008 承接 **v1.1.0**（§3.3/§5 含 `ai:rag:retired` 写入方/§7/§8 回滚=rebuild 四行 supersession，human CANON 裁决）；回归语料门槛写入 0045 eval-freeze（human FREEZE 裁决，双锁不可变语料+基线重登记规则）。`contracts/ai` **零 diff**（本单无契约触面；AC-RAG-01 停手线全程未触发）。
+- **回收器**：零保留+降级时刻宽限（max(2×RAG_ALIAS_REFRESH,10m)）、六集护栏、**仅 build Job 执行**（0008 §5 单一写入方守住）；孤儿泄漏缺陷（§9#3 现形：prune 只摘注册不删索引）由本单实现承接关闭；观测=`mall_ai_rag_recycled_total{deleted|skipped|failed}` 入首周关注位（open-work）。
+- **G5 台账（7 项，随单全闭）**：#1–#4 宣称-内容类自纠（spec 回写/残留清扫/C3 未落/措辞失锚各一），#5 AI-1 边界编码前自纠（PRE-REVIEW 未捕获位补入 checklist R4），#7 排序契约回归（发现轮 r1–r4 全量留账，表计探针定位，两轮假设即停纪律兑现）。
+- **审查链**：PRE-REVIEW 两轮（0/3/8→APPROVE 附 D 全闭）；CODE-REVIEW 一组成审四派（0/2/6 全闭，含键名收敛/单源补行/通道优先级/排序哨兵）；审查会话三次 429 未降门。
+- **移交**：RAG 回收/哨兵观察窗（configuration+open-work 双登）；embedding provider 漂移入观察池；root §10.37 对账可引本行与 mall-ai spec《Gates & Release Record》。
