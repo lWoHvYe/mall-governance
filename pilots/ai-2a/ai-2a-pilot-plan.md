@@ -538,3 +538,12 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 - **深扫收口**：`git log --all -G` 全历史 blob 扫描 mall-ai——唯一命中为测试假键 `sk-abcdef123456`（B4 护栏 redaction 用例输入，与 `<script>` 样本同线），非真实凭据；工作树/文档零真实 key；`.gitignore` 已覆盖 `/secret`。**结论：§10.30 披露的两行 key 未入任何 commit，仅在会话日志。**
 - **human 裁决（登记为显式风险接受）**：泄露面为本地会话日志、未入库未外传，**暂不轮换**；再评估触发点=对外开放部署、生产放量、密钥共享面变化。§10.32 遗留 (a) 关闭。
 - **G5 采纳入 live §3（"闸内缺陷入账模板"）**：随闸修复的产品缺陷出闸前须 ① Release record 定性 addendum（并入原 Release 或另发 R2，human 裁）② 跨仓影响在接收仓入账（roadmap/open-work/packet），缺一不得记出口 DONE；mall-ai AGENTS §0.1 同步派生摘要。§10.32 遗留 (b) 关闭。本条同时是 pilot 采纳的第 6 条机械化规则（G1–G5 系列首个由"闸内缺陷"实证催生的）。
+
+### 10.34 阶段 5 出口记录：AI-AGENT-SPLIT-01 opt-in 合入（2027-01-02，lead 会话；G5 模板首次完整自用）
+
+- **结果**：SPEC-0046 域拆分拓扑以 **opt-in 合入 mall-ai main**（Release `AI-AGENT-SPLIT-01-R1`，`AI_AGENT_SPLIT` 默认 off，S8①②等价锚+全电池 @ `9c00e7b` 绿）；**split-on 未 Release**——两个独立量化门真栈实测 FAIL：错域率 55%（三轮，>6.7% 门）与放大 p95 3.12×（>2.5× 门，med 0.76× 过；usage 事件级实测，scripts/split_amplify.py）。质量面 on/off 同带（ai-eval 90–93/rag 5/5）。
+- **human 裁决（T021）**：B1 opt-in 定性；B2 维持 Q1=B，错域修复列 **5b 专项**，出口条件=错域率≤6.7% ∧ 放大双阈值过；B3 pref 门**重冻结=同题最佳-of-3 取中位**（已回写 0045 eval-freeze.md；OFF 侧 2/5~3/5 摆动实证基线对活模型噪声过紧）；B4 归因范围收窄追认（draft/usage 无 agent，action_type 封闭映射恢复）；B5 `contracts/ai v1.4.0` 载体**授权缓发**随 5b 翻正（本单 contracts 零 diff 实证保持）。
+- **G5 台账（并入 R1，无 R2；模板首用）**：①归因收窄（=B4）；②customer 面 marketing 幻影域（反向断言当场抓出，R-1/装配/指令三处修正）；③S2 落库/可执行分层（turns.Done 硬锚）；④历史混入 12MB 编译产物——filter-branch 全史清除+强推（无外部 SHA 绑定，电池重绑，收口提交披露）；⑤harness 1s 超时窗×split 多往返偶发红（root-cause+负载复验）；⑥MJ-4 协议 token 残留双声明。
+- **审查链**：PRE-REVIEW（0/3/10 闭环）→ CODE-REVIEW 一轮（0/5/7）→ 三轮 **APPROVE WITH COMMENTS（0/0/4）**，18+4 项全闭环于案（工件 mall-ai `.tmp/review/AI-AGENT-SPLIT-01/`，收口后按 §7 清理，数值已折叠 spec）。
+- **移交 5b**：错域率与放大 p95 的翻正复测；`cross-repo/bff-ai-timeout.md`（BFF 1s 超时+Start 竞态，owner=root/gin）继续跟踪（§10.32 补账②接收登记有效）；SPEC-0010/0011 残债未随本单（open-work 指针已改）。
+- **纪律注记**：本单会话三次自证"宣称先于证据"（T002 测试断言、EVAL-GATE 放大行、10 轮不可复现误判），均在 G1/G2b 机制下当场翻案修复并入账——机制闭环有效，作为 §10.31 系统性复盘的正面样本记录。
