@@ -563,3 +563,11 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 - **mall-ai 会话 A**：5b 错域修复专项（拟号 SPEC-0047 / `AI-AGENT-SPLIT-01B`，分支 `0047-agent-split-01b`，起点 origin/main）。出口判据冻结于 B2/B5，不得重开；顺手账：guard 摘要测试旧目录路径收敛（§10.35①）。WIP=1 对 mall-ai 生效：0046 视为已闭合（opt-in 定性），5b 是其延续专项而非并行第二 change。
 - **gin 会话 B**：BFF 客户端 1s 超时+Start 竞态 bug extension（assess→fix→test，账本在 gin open-work/roadmap 已登记，来源 brief：mall-ai `specs/0045-hitl-v2/cross-repo/bff-ai-timeout.md`）。expiry 原为阶段 5 出口前，现与 5b 并行推进；修复后在 gin 侧销账并回指 mall-ai brief。
 - 两会话不同仓、互不阻塞；G1/G5 纪律同样适用（并行不豁免宣称-证据绑定）。root 待两单出口做 §10.37 对账；pilot 一页总结建议在 5b 达标（或裁定永久 opt-in）后出。
+
+### 10.38 阶段 5b 出口记录：AI-AGENT-SPLIT-01B 达标并默认翻正（2027-01-02，mall-ai 会话 A）
+
+- **结果**：SPEC-0047 预路由专项官方三轮全门 PASS（§10.36 冻结判据原样）：题级错域 **0/15×3**（hit=24/lowconf=6/rescued=0×3）、放大 med **0.78–0.79×** / p95 **1.34–1.61×** ×3、ai-eval ON 90–93.3%（失败例双向对称=模型漂移；结构组零失败）、rag 5/5、pref（B3 唯一口径）**ON 中位 4 / OFF 3**。`AI_AGENT_SPLIT` 默认翻正 **true**（B1-a；`false` 回退位 S8① 锚不变），C-B 载体 **`contracts/ai v1.4.0`** 发布（B2：optional `agent` 枚举入 tool_call/tool_result 结构化分支 + `cb/split/` 场景，冻结 7 场景/loader 零触碰；L1.4 通知 brief=mall-ai `specs/0047-agent-split-01b/cross-repo/carrier-notice.md`，gin 换正式 require+重跑契约测试为消费方动作，§10.36 会话 B 的 BFF 超时单与本项无依赖）。mall-ai main=`a6f91da`，tag @ 合入批。
+- **出口 human 裁决**：Q1-i=三臂原形除 turn-notes 重注入外逐字段（notes 缺席严格原形，双态钉测）；B1=a 立即翻正；B2=随翻正发载体。**观察窗首周关注**（configuration.md/spec Release record）：rescued（不服从率）+denied 族 + **默认面正式三轮复证**（默认出厂证据现为 opt-in 壳层三轮+默认位 15 题冒烟）。
+- **机制有效性归因（预路由外的第二个发现）**：发现轮 pref 破线暴露**拆分拓扑固有降级**——子域不见父历史（0046 D5）导致偏好/订单语境不可见；turn-notes 通道修复后 ON 中位 2→4。该缺口对一切"子 agent 不带历史"拓扑通用，值得后续阶段引用（0040 matrix 5b 行已注记）。
+- **G5 台账（10 项全量自用第二轮）**：含两类新型自纠——#9 翻正宣称先于代码（整段无码，谱系最重型，当场抓出真实现+更正）；#10 "schema 零改动"未证假设被结构 diff 证伪（自纠为两分支 optional 枚举并同步全部措辞）；#5 56MB 二进制再犯（纪律补丁：commit 前查暂存大文件）。盲测纯度事件（delta MJ-N1）：同 commit 共锚词条剔除，纯 blind 40/42 复打。审查链：PRE-REVIEW 0/3/8→APPROVE 0/0/2；CODE-REVIEW 0/3/8→delta APPROVE。
+- **移交**：SPEC-0010/0011 残债指针不变；嵌入检索式（0047 R-1 备选 B）与 D 模型面预案未触发；root §10.37 对账可引用本行与 mall-ai spec《Gates & Release Record》。
