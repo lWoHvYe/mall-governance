@@ -612,3 +612,9 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 - **表计发现（G2b 正面样本，回写 RUNBOOK 三条）**：a) **healthcheck 契约缺口**——gateway/admin 探测指向 8080/8081（gRPC 语义位）而 /healthz 实际仅 9100，二容器健康旗恒 unhealthy；功能等价判据=发布端口 18080/18081+9111 /healthz 200（既往会话未记录此错位，本轮如实表计）；b) **全电池规模日预算撞线复现**——230 turn 后 user tokens=5,004,778>5M→429（latency 2ms），复证类长跑前清 `ai:usage:<date>:*` 入 RUNBOOK 义务；c) **并发纯文档提交**（两仓 README/AGENTS 指针化与本轮交叠）由 diff 实证不碍镜像-head 绑定。
 - **storefront SSR route-mock 债（§10.40 同栈评估项）**：评估=与 BFF 修复无关（gateway 无改、本窗 UAT 不含该 spec），债维持在册不随本窗销账。
 - **销账**：0047 spec《观察窗复证记录》+0045 spec 观察窗复证 addendum（mall-ai `7342cdb`）；mall-ai open-work 阶段 5b 观察窗+gin brief 两笔闭合；gin open-work/roadmap UAT 验收②闭合（本仓提交）；数据正本 `.tmp/review/OBS-W1/GATE.md`（折叠后按 §7 清理）。**OBS-W1 三笔全清、无逾期转延后项。§10.40 下一步序之"OBS-W1"完成 → 阶段 6 开闸判定待 human。**
+
+### 10.42 阶段 6 开闸登记（AI-RAG-PIPELINE-01，拟号 SPEC-0048；2027-01-02）
+
+- **路由判定（root）**：单仓任务——RAG 管线迁移全在 mall-ai AI runtime 域；SearchKnowledge/`ai:rag:*` 键面契约无消费方必须跟进；提案 §8 行 4 的"行为变更 vs 纯实现替换"由 SPEC-0048 spec 判定。**非 L-A，不开 root 控制面**；开闸执行=新 mall-ai 工作区会话（与 5/5b 同型）。
+- **前置核对（§10.25 新流程首次执行，root 已跑）**：OBS-W1 已闭（§10.41）✅；eval 基线含 rag hit@5 5/5 冻结值（eval-freeze.md，阶段 6 出口判据"`make ai-rag-eval` 不劣化于冻结基线"直接引用）✅；SPEC-0008 §9 gap #1–#4 expiry=本阶段 ✅（继承判定归 0048 clarify）；无契约版本待绑（v1.4.0 已两轮消化）✅；§14.3 无"随阶段 6"插入项（B9 多模态列观察池）✅。
+- **给开闸会话的要点**：起点 origin/main；风险分级=中（提案 §6 行 6），门仍全开（PRE-REVIEW/CODE-REVIEW 无豁免——试点惯例：风险分级不降审查级）；embedder 契约面（AC-RAG-01）若动即 L-A 苗头，先停手判级；lazyRAG/swap/健康检查的既有缺口（0008 §9#2）纳入本单是 §12-6 的顺延兑现；D8 决策仍按 §10.40 压后。
