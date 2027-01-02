@@ -48,6 +48,8 @@
 
 **机制门最小化**：机械检查按实际发生过的失效模式增，不按完备性堆砌；能被现有门（go build 锁版、proto-guard、api-check、conformance）覆盖的不新建。裁剪决议见 pilot §10.21。
 
+**闸内缺陷入账模板（G5，2027-01-02 human 采纳，pilot §10.30/§10.32）**：验证/闸类会话发现的产品缺陷若随本分支修复，出闸前必须完成两件事——① 在 owning spec 的 Release record 追加 post-release/in-gate addendum（定性：并入原 Release 或另发 R2，由 human 裁决，不得悬空）；② 跨仓影响的接收仓必须入账登记（roadmap/open-work/packet 三选其一），发出方的 brief 文件不算接收方账。缺一即出口记录不得写 DONE。
+
 L-A 决定冻结后，root 向各仓交接时 brief **必须持久化**到 owning 仓 change packet 的 cross-repo coordination 一节、PR 描述或 governance 记录；只存在于会话内的文本仅作草稿，不能作为执行依据（会话会结束/压缩）。brief 的承重收敛为三样：**冻结版本/tag/commit、合入顺序、多权威点同步清单**；其余字段按需：
 
 1. change_id、阶段、来源决定/ADR（含 human 批准状态）；

@@ -532,3 +532,9 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 ### 10.32 root 对 §10.29/§10.30 的 senior 复审与补账（2027-01-02）
 
 对两闸会话的独立复审结论：**核心声称经核验成立**——RUNBOOK/override 入 packet 属 G2a 正规交付而非证据入仓；secrets 零入库（扫描净）；live 口径修订有边界（本机可复现≠云验证，不冒充）；治理规则走"§10.31 提案→human 采纳→live 落字"的正确权力顺序，且违规自报（docker 提权×12、awk 泄漏、40min 排障浪费）质量高。**三笔账本已补**：① 0045 Release record 追加 post-release addendum（三件 live-only 修复定性与不另发 R2 的裁决入册）；② gin 侧 brief 接收登记（roadmap-status + open-work 两行，含 BFF 1s 超时 bug extension 与 SSR 测试债）；③ gin 陈旧状态行修正（1–4+闸）。**遗留待人**：(a) 泄漏过的两行 API key **是否已轮换**——未确认前不建议开阶段 5（eval 基线引用同项目 secret）；(b) "闸内产品缺陷入账模板"是否固化为规则（拟：缺陷随 change 分支修复时，须在 Release record/出口记录定性 + 若跨仓则接收仓登记，二者缺一即回炉）。
+
+### 10.33 密钥审计收口 + G5 规则采纳（2027-01-02，human 两项裁决）
+
+- **深扫收口**：`git log --all -G` 全历史 blob 扫描 mall-ai——唯一命中为测试假键 `sk-abcdef123456`（B4 护栏 redaction 用例输入，与 `<script>` 样本同线），非真实凭据；工作树/文档零真实 key；`.gitignore` 已覆盖 `/secret`。**结论：§10.30 披露的两行 key 未入任何 commit，仅在会话日志。**
+- **human 裁决（登记为显式风险接受）**：泄露面为本地会话日志、未入库未外传，**暂不轮换**；再评估触发点=对外开放部署、生产放量、密钥共享面变化。§10.32 遗留 (a) 关闭。
+- **G5 采纳入 live §3（"闸内缺陷入账模板"）**：随闸修复的产品缺陷出闸前须 ① Release record 定性 addendum（并入原 Release 或另发 R2，human 裁）② 跨仓影响在接收仓入账（roadmap/open-work/packet），缺一不得记出口 DONE；mall-ai AGENTS §0.1 同步派生摘要。§10.32 遗留 (b) 关闭。本条同时是 pilot 采纳的第 6 条机械化规则（G1–G5 系列首个由"闸内缺陷"实证催生的）。
