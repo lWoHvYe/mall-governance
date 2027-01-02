@@ -600,3 +600,15 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 **残账**：SPEC-0010/0011 指针债（阶段 5 未触发项不变）｜storefront SSR route-mock 债（OBS-W1 同栈评估）｜`AgenticMessage` 路径仍未启用（矩阵在册）｜密钥轮换=显式风险接受。
 
 **D8 建议**：试点使命已成，暂不升格组织制度——样本 n=1（单人+agent 集群），规则全部来自具体失效而非抽象完备性；以"继续运行中的试点"姿态进入阶段 6（RAG，独立排期），OBS-W1 与阶段 6 出口后再议 D8。**下一步序：OBS-W1（一次起栈清三笔）→ 阶段 6 开闸判定。**
+
+### 10.41 OBS-W1 观察窗复证完成：一次起栈清三笔（2027-01-02，root）
+
+**来源**：human 2027-01-02 会话直接指令执行本窗（工作区 ai-2a，栈操作跨两仓；产出=三份复证数据+回写 0047/0045 Release record 观察项+两仓 open-work 销账），非 agent 自发落账。
+
+- **执行**：按 0045 `stack/RUNBOOK.md` 契约起栈（17 容器；mall-ai main `38d19aa`/其后仅文档提交 + gin main `09d7f5bc`/被测代码=`26f5f623` 镜像重建，非 doc diff=0 实证；eval 数据集 8 项锚 shasum 复验一致）。默认面接线经薄 override 层实现"容器 env 空串→config.go:785 视为未设置→代码默认 true"（`docker exec` 实证 env=[]），与 opt-in 壳层（env="true"）严格区分——**复证的正是 §10.37② 指认的唯一未闭合证据位**。
+- **① 默认面正式三轮（rD1–rD3）全门 PASS（§10.36 冻结判据原样）**：题级错域 0/15×3；放大 med 0.78/0.77/0.80× ∧ p95 1.68/1.58/1.31×（OFF 同轮配对，15/15 例）；ON 绝对 med prompt 3383/3383/3208≤6500；ai-eval 28/30×3=93.3%（结构组 4 例全 2/2×3）；rag 5/5×3；pref B3 run-中位 4/3/3（rD3 第 3 跑撞日预算 429 中断，按非判定失败披露并以补跑 4/5 替代，九跑留档）。计数形态与出口轮 r4–r6 逐值一致（hit=24/lowconf=6/rescued=0）——**默认翻正零回归坐实，AI-AGENT-SPLIT-01B-R1 出厂证据位闭合**。
+- **② gin 真栈 UAT ×2 PASS**：`frontend/e2e/admin-ai-turn-action.spec.ts` 4 例同 head×2 全绿（run1 `4 passed (42.2s)`/run2 `4 passed (37.8s)`，rc=0）——confirm 链 15.1/12.8s 入 30s `WithoutCancel` 预算、Start 仅 done 后启用（无 409）、Start-fail 单次调用+键集断言、close-fail 重试收敛 SAVED。会话 B 遗留"真栈验收②"随本窗销账（gin open-work 已改挂本任务号并闭合）。
+- **③ rescued/denied 抽查 PASS**：rescued=0（不服从率 0/30 turn×3）、misroute 全窗 0、guardrail 三计数器（annotations/interceptions/denials）全窗零增量、ON 输出工件无脱敏残留/围栏泄漏。首周关注项闭合转常规。
+- **表计发现（G2b 正面样本，回写 RUNBOOK 三条）**：a) **healthcheck 契约缺口**——gateway/admin 探测指向 8080/8081（gRPC 语义位）而 /healthz 实际仅 9100，二容器健康旗恒 unhealthy；功能等价判据=发布端口 18080/18081+9111 /healthz 200（既往会话未记录此错位，本轮如实表计）；b) **全电池规模日预算撞线复现**——230 turn 后 user tokens=5,004,778>5M→429（latency 2ms），复证类长跑前清 `ai:usage:<date>:*` 入 RUNBOOK 义务；c) **并发纯文档提交**（两仓 README/AGENTS 指针化与本轮交叠）由 diff 实证不碍镜像-head 绑定。
+- **storefront SSR route-mock 债（§10.40 同栈评估项）**：评估=与 BFF 修复无关（gateway 无改、本窗 UAT 不含该 spec），债维持在册不随本窗销账。
+- **销账**：0047 spec《观察窗复证记录》+0045 spec 观察窗复证 addendum（mall-ai `7342cdb`）；mall-ai open-work 阶段 5b 观察窗+gin brief 两笔闭合；gin open-work/roadmap UAT 验收②闭合（本仓提交）；数据正本 `.tmp/review/OBS-W1/GATE.md`（折叠后按 §7 清理）。**OBS-W1 三笔全清、无逾期转延后项。§10.40 下一步序之"OBS-W1"完成 → 阶段 6 开闸判定待 human。**
