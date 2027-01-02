@@ -557,3 +557,9 @@ human 2027-01-01 提出复审框架："多仓必然跨仓；定好契约各自�
 **root 新发现（入 5b 账）**：①`.tmp/review/AI-GUARDRAILS-01/` 每次跑测试套件即再生（guard 摘要测试把旧 change-id 目录名硬编码为输出路径）——G3 单一来源违例的小号样本，5b 顺手收敛（改输出路径或并入 baselines 锚）；②5b 出口判据已冻结在 B2/B5（错域率≤6.7% ∧ 放大 med≤1.5×/p95≤2.5×；达标方可议默认翻正 + v1.4.0 载体），候选路径三条已记（检索式预路由/题面预消歧/更强模型面复测）——5b 会话无需重开问题，直接按判据开工。
 
 **就绪度**：5b 前置全部满足（基线、判据、判据噪声修正 B3 已回写、opt-in 面等价锚在、G5 模板已约束它自己）。待 human 的只剩排期：5b 与 gin brief（BFF 1s 超时小 bug extension）先后。
+
+### 10.36 并行开闸登记（2027-01-02，human 裁决）
+
+- **mall-ai 会话 A**：5b 错域修复专项（拟号 SPEC-0047 / `AI-AGENT-SPLIT-01B`，分支 `0047-agent-split-01b`，起点 origin/main）。出口判据冻结于 B2/B5，不得重开；顺手账：guard 摘要测试旧目录路径收敛（§10.35①）。WIP=1 对 mall-ai 生效：0046 视为已闭合（opt-in 定性），5b 是其延续专项而非并行第二 change。
+- **gin 会话 B**：BFF 客户端 1s 超时+Start 竞态 bug extension（assess→fix→test，账本在 gin open-work/roadmap 已登记，来源 brief：mall-ai `specs/0045-hitl-v2/cross-repo/bff-ai-timeout.md`）。expiry 原为阶段 5 出口前，现与 5b 并行推进；修复后在 gin 侧销账并回指 mall-ai brief。
+- 两会话不同仓、互不阻塞；G1/G5 纪律同样适用（并行不豁免宣称-证据绑定）。root 待两单出口做 §10.37 对账；pilot 一页总结建议在 5b 达标（或裁定永久 opt-in）后出。
