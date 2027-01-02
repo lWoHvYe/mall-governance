@@ -19,7 +19,7 @@
 
 ## 3. 记录纪律
 
-- `pilots/ai-2a/ai-2a-pilot-plan.md` §10 为 append-only：只在末尾追加新记录，不改写既有历史记录；更正以新增注记说明。
+- `pilots/ai-2a/ai-2a-pilot-plan.md` §10 为 append-only：只在末尾追加新记录，不改写既有历史记录；更正以新增注记说明。**2027-01-02 起 §10 已封存（§10.45 + ADR-0002）：阶段章不再续写，观察窗复核结果记入 owning 仓记录而非本档；解封须 human 明示。**
 - 阶段记录写“决策—执行—验证—限制—下一步”，区分 human 决定、作者汇报、审查结论；不得把本地测试、静态检查或审查结论写成 Release。
 - 具体验证/审查证据仍放 owning repo 的 `.tmp/review/<change_id>/`，不提交到本仓；本仓只保留结论和指针。
 - 新增/重命名治理文件时同步 `README.md` 目录、相关 `adr/README.md` 或 ownership matrix；保持相对链接可达。

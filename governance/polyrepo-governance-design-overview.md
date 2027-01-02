@@ -1,6 +1,6 @@
 # 多仓微服务 AI 治理设计（简化概览版）
 
-> **记录状态（2027-01-01）**：未来项目群治理架构设计稿，供新项目启动和组织评审使用；不是现行仓库规则或已批准的组织制度。本次重构采用 L0/L1/L2 治理分层、L3 可插拔 Agent Runtime，并明确外部强制执行控制面。当前 gin-kratos-gorm 继续保持既有单仓单 module 和仓库治理，不因本文引入 contracts 根目录、跨仓 CI、独立 SDK 版本化或新的项目编排系统。**2027-01-01 human 决定**：本文定为首个 2A 试点中心治理仓（mall-governance）的权威稿，按其 [试点方案](../pilots/ai-2a/ai-2a-pilot-plan.md) P-0 迁入本仓只留指针；组织级 L0 正式批准仍挂 D8。**P-0 已执行（human 批准 D-7a/b，2027-01-01）**：本文现居 mall-governance `governance/`，为唯一权威正文；gin-kratos-gorm 仓不留副本，指针登记见该仓 `docs/HISTORICAL.md`。
+> **记录状态（2027-01-01）**：未来项目群治理架构设计稿，供新项目启动和组织评审使用；不是现行仓库规则或已批准的组织制度。本次重构采用 L0/L1/L2 治理分层、L3 可插拔 Agent Runtime，并明确外部强制执行控制面。当前 gin-kratos-gorm 继续保持既有单仓单 module 和仓库治理，不因本文引入 contracts 根目录、跨仓 CI、独立 SDK 版本化或新的项目编排系统。**2027-01-01 human 决定**：本文定为首个 2A 试点中心治理仓（mall-governance）的权威稿，按其 [试点方案](../pilots/ai-2a/ai-2a-pilot-plan.md) P-0 迁入本仓只留指针；组织级 L0 正式批准仍挂 D8。**P-0 已执行（human 批准 D-7a/b，2027-01-01）**：本文现居 mall-governance `governance/`，为唯一权威正文；gin-kratos-gorm 仓不留副本，指针登记见该仓 `docs/HISTORICAL.md`。**2027-01-02 状态注**：AI-2A 试点六阶段完成，配套协作规则集升格"待验证基线"草案（[ADR-0002](../adr/0002-pilot-baseline-codification.md)）；本文仍为设计稿、组织评审与 D8 制度化门不变；"当前 gin 保持单仓"一句为 2026 成文时点陈述，现状以各仓 AGENTS 与 ownership matrix 为准。
 
 > **定位**：本文定义跨项目治理原则、项目级跨服务协作规则、仓库级 Agent 执行边界，以及不同 Agent Runtime 的统一接入边界；同时规定工程流程与方法论如何通过真实任务试点、验证、采纳、修订或退役。具体工具、命令、参数、环境变量、版本策略和自动化脚本由项目实施阶段根据技术栈与锁定版本实测确定。
 > **与详细版的关系**：若未来另建 polyrepo-governance-design.md，应明确本概览与详细版的唯一权威关系；正式批准前不得让两份文档并行成为规范来源。
@@ -499,5 +499,6 @@ gin-kratos-gorm 是本设计的治理经验来源与 AI 编码流程验证载体
 | 2026-12-31 | 权威合并稿 | 本文确立为多仓治理唯一权威稿：并入 `ai-microservice-governance-baseline-v0.1.md` 的独有内容——L1.1 Release Authority 路径澄清、L1.5 契约权威三分与生产启用最低条件（含六类版本事实）、L2.2 Agent 角色边界表、附录 D gin-kratos-gorm 实践关系；附录 C 去重为指向 L1.10 的索引。该基线文件转为派生索引，不再并行维护。本文仍待组织评审，不代表制度生效，也不改变本仓现行治理。 |
 | 2027-01-02 | 引用纠正 | 附录 D 去除 gin AGENTS 版本钉死与已移除的 `.tmp` 白名单/hooks 经验；其余 L0–L3 内容不变。 |
 | 2026-12-31 | 权威合并稿·补遗 | 修正合并遗漏：从基线稿并入“最迟确定时点”列与组织级 D8 到 L1.10；D1–D8 仍只在 L1.10 记录一份，附录 C 保持索引。 |
+| 2027-01-02 | 试点收官升格 | AI-2A 试点六阶段完成（证据链 pilot §10.23/§10.40/§10.44，§10 于 §10.45 封存）；跨仓协作规则正文（`governance/ai-2a-workspace-collaboration.md`）经 D8 升格为"待验证基线"草案（[ADR-0002](../adr/0002-pilot-baseline-codification.md)）；本文组织评审门与制度化条件维持不变。 |
 | 2026-12-31 | 权威合并稿·收尾 | 基线稿 v0.1 内容已全部入本文（映射见变更记录与正文对应节），其派生索引文件删除，不在树内保留桩文件；v0.1 原文只在 Git 历史（e0473d8），并在 docs/HISTORICAL.md 登记。本文恢复为多仓治理在库唯一设计稿，仍待组织评审，不代表制度生效。 |
 | 2027-01-01 | 迁入中心治理仓（P-0） | 按 human 批准的 [AI 2A 试点方案](../pilots/ai-2a/ai-2a-pilot-plan.md)，本文自 gin-kratos-gorm `docs/polyrepo-governance-design-overview.md`（commit `96c0133`）整篇迁入 mall-governance `governance/`，为唯一权威正文；源仓删除副本只留指针。附录 D 对本仓文件的链接改为跨仓文本指针；条款内容零改动。 |

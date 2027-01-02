@@ -1,6 +1,6 @@
 # mall-governance —— 中心治理仓
 
-> **定位**：本组织首个 2A 试点（AI Runtime v2 / mall-ai 拆仓）的治理载体，也是未来组织级 L0 基线的预备载体。当前人类 = 治理 Owner（D8 升格前的实操形态）；组织级 L0 的正式批准挂 [权威稿 L1.10 D8](governance/polyrepo-governance-design-overview.md)。
+> **定位**：AI-2A 试点（AI Runtime v2 / mall-ai 拆仓）的治理载体。**2027-01-02 试点六阶段完成**，协作规则集经 D8 升格为"待验证基线"草案（[ADR-0002](adr/0002-pilot-baseline-codification.md)）；本仓现为该基线的规则正文 + 封存证据档案。人类 = Governance Owner；制度化生效门见 ADR-0002（第二项目验证或 human 明示定稿）。
 > **生效依据**：[AI 2A 试点方案](pilots/ai-2a/ai-2a-pilot-plan.md) §2/§4 P-0，human 2027-01-01 批准（D-7a/b），记录见其 §10。
 
 ## 内容红线（权威稿 L1.8，机械 guard 见 `scripts/check.sh`）
