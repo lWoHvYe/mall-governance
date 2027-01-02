@@ -75,6 +75,7 @@ L-A 决定冻结后，root 向各仓交接时 brief **必须持久化**到 ownin
 
 - 治理文档只写**不可变快照**（标注"Release 时点/本文件时点"）与指针；"当前 main HEAD/当前版本"类状态以仓内文件与远端为准，不作为需要维护的正文。
 - 引用各仓 AGENTS/Constitution 版本时写"以各仓文件头为准"，不锁版本号，避免 bump 触发连锁过时。
+- **派生摘要规则**：各入口（root、gin、mall-ai、governance）可保留本地单仓执行所需的最小派生摘要（含 G1–G5 等稳定硬约束；见对应 AGENTS §0.1）；摘要须与本文一致，live 条款变更时在同一个治理变更中同步更新受影响入口。动态版本、阶段、SHA 与当前会话身份不在摘要中维护。
 
 **跨层默认值入档（G2a）**：凡触及传输/框架/代理/认证边界的 change，research/plan 阶段产出"层间默认值清单"（客户端/服务器超时、代理目标、发布端口语义、认证注入点），落 owning 仓 RUNBOOK 或 packet；后续会话禁止以历史默认值/隧道口径代替实测（pilot §10.29/§10.30 真栈闸实证：三堵墙全部藏在该清单缺位处）。普通业务/文档变更不要求此清单。
 
@@ -96,5 +97,3 @@ human 最终决定权；WIP=1 一 change 一 outcome；各仓独立提交/合入
 ## 8. 试点状态
 
 阶段/Release 状态、各闸裁决与试点证据以 `pilots/ai-2a/ai-2a-pilot-plan.md` §10（append-only）与各 owner 仓 `specs/README.md`、Release record 为准；本 live 文档不维护阶段快照。
-
-各入口（root、gin、mall-ai、governance）可保留本地单仓执行所需的最小派生摘要（含 G1–G5 等稳定硬约束；见对应 AGENTS）；摘要须与本文一致，live 条款变更时在同一个治理变更中同步更新受影响入口。动态版本、阶段、SHA 与当前会话身份不在摘要中维护。
